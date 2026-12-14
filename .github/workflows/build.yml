@@ -1,0 +1,48 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/build.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+      - name: Prepare release file
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/RDB-Scanner-Android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RDB-Scanner-Android
+          path: dist/RDB-Scanner-Android.apk
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: RDB Scanner v1.0 - free download
+          body: |
+            Free document scanner by RDB.BD. Scan to PDF, no ads, no watermark.
+
+            Install: download RDB-Scanner-Android.apk, open it, and install. If Play Protect warns, tap More details > Install anyway.
+
+            Support our non-profit work: https://rdb-bd.github.io/donate/
+            Licensed under Apache 2.0 - credit to RDB.BD is mandatory.
+          files: dist/RDB-Scanner-Android.apk
