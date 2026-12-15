@@ -370,4 +370,161 @@ final class Screens {
                 .setNegativeButton(a.t("Cancel", "বাতিল"), null).show();
     }
 
+
+    // ---------- Filter screen with thumbnail strip (CamScanner-style) ----------
+    static void showFilters(MainActivity a, File page, boolean applyAllDefault) {
+        a.screenState = "filter";
+        a.bottomNav.setVisibility(View.GONE);
+        a.fab.setVisibility(View.GONE);
+        a.selectionBar.setVisibility(View.GONE);
+        a.content.removeAllViews();
+
+        String[] names = {a.t("Original", "আসল"), a.t("Lighten", "হালকা"),
+                a.t("Magic Color", "Magic Color"), a.t("Magic Pro", "Magic Pro"),
+                a.t("No Shadow", "ছায়া ছাড়া"), a.t("Enhance", "উজ্জ্বল"),
+                a.t("Grayscale", "ধূসর"), a.t("B&W", "সাদা-কালো"),
+                a.t("Sharpen", "স্পষ্ট")};
+        int[] modes = {-1, 3, 4, 7, 5, 0, 1, 2, 6};
+        int[] selectedMode = {4};
+        boolean[] applyAll = {applyAllDefault};
+
+        LinearLayout root = new LinearLayout(a);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(0xFF141414);
+        root.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+
+        LinearLayout head = new LinearLayout(a);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setPadding(a.dp(10), a.dp(12), a.dp(14), a.dp(8));
+        TextView backBtn = a.text("←", 28, Color.WHITE, false);
+        backBtn.setPadding(a.dp(8), 0, a.dp(12), 0);
+        backBtn.setOnClickListener(v -> a.returnFromEditPublic());
+        head.addView(backBtn);
+        TextView title = a.text(a.currentDoc.getName(), 18, Color.WHITE, false);
+        title.setSingleLine(true);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        title.setLayoutParams(new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        head.addView(title);
+        root.addView(head);
+
+        ImageView preview = new ImageView(a);
+        preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        preview.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+        root.addView(preview);
+
+        HorizontalScrollView hs = new HorizontalScrollView(a);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout strip = new LinearLayout(a);
+        strip.setOrientation(LinearLayout.HORIZONTAL);
+        strip.setPadding(a.dp(10), a.dp(10), a.dp(10), a.dp(6));
+        hs.addView(strip);
+        root.addView(hs);
+
+        List<FrameLayout> thumbFrames = new java.util.ArrayList<>();
+        for (int i = 0; i < names.length; i++) {
+            FrameLayout fr = new FrameLayout(a);
+            LinearLayout.LayoutParams frLp = new LinearLayout.LayoutParams(a.dp(104), a.dp(104));
+            frLp.setMargins(a.dp(5), 0, a.dp(5), 0);
+            fr.setLayoutParams(frLp);
+            ImageView th = new ImageView(a);
+            th.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            th.setImageBitmap(filteredThumb(a, page, modes[i]));
+            fr.addView(th, new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+            TextView label = a.text(names[i], 14, Color.WHITE, true);
+            label.setGravity(Gravity.CENTER);
+            label.setBackgroundColor(0x66000000);
+            label.setPadding(0, a.dp(5), 0, a.dp(5));
+            FrameLayout.LayoutParams labLp = new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+            labLp.gravity = Gravity.BOTTOM;
+            label.setLayoutParams(labLp);
+            fr.addView(label);
+            if (modes[i] == 7) {
+                TextView star = a.text("★", 16, 0xFFFFC107, true);
+                FrameLayout.LayoutParams starLp = new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+                starLp.gravity = Gravity.TOP | Gravity.END;
+                starLp.setMargins(0, a.dp(4), a.dp(6), 0);
+                star.setLayoutParams(starLp);
+                fr.addView(star);
+            }
+            final int idx = i;
+            fr.setOnClickListener(v -> {
+                selectedMode[0] = modes[idx];
+                preview.setImageBitmap(filteredPreview(a, page, modes[idx]));
+                for (int j = 0; j < thumbFrames.size(); j++) {
+                    thumbFrames.get(j).setBackground(j == idx
+                            ? borderBg(MainActivity.TEAL) : borderBg(0xFF444444));
+                    thumbFrames.get(j).setPadding(a.dp(3), a.dp(3), a.dp(3), a.dp(3));
+                }
+            });
+            fr.setBackground(borderBg(modes[i] == selectedMode[0]
+                    ? MainActivity.TEAL : 0xFF444444));
+            fr.setPadding(a.dp(3), a.dp(3), a.dp(3), a.dp(3));
+            thumbFrames.add(fr);
+            strip.addView(fr);
+        }
+        preview.setImageBitmap(filteredPreview(a, page, selectedMode[0]));
+
+        LinearLayout bottom = new LinearLayout(a);
+        bottom.setOrientation(LinearLayout.HORIZONTAL);
+        bottom.setGravity(Gravity.CENTER_VERTICAL);
+        bottom.setPadding(a.dp(16), a.dp(10), a.dp(16), a.dp(18));
+        android.widget.CheckBox allCheck = new android.widget.CheckBox(a);
+        allCheck.setText(a.t("Apply to all pages", "সব পৃষ্ঠায় লাগান"));
+        allCheck.setTextColor(Color.WHITE);
+        allCheck.setTextSize(17);
+        allCheck.setChecked(applyAll[0]);
+        allCheck.setOnCheckedChangeListener((b, checked) -> applyAll[0] = checked);
+        allCheck.setLayoutParams(new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        bottom.addView(allCheck);
+        Button done = a.button("✓", MainActivity.TEAL, Color.WHITE);
+        done.setTextSize(24);
+        done.setPadding(a.dp(34), a.dp(8), a.dp(34), a.dp(8));
+        done.setOnClickListener(v -> {
+            int mode = selectedMode[0];
+            if (mode >= 0) {
+                if (applyAll[0]) {
+                    for (File p : a.pages(a.currentDoc)) ImageOps.applyFilter(p, mode);
+                } else {
+                    ImageOps.applyFilter(page, mode);
+                }
+            } else {
+                File orig = new File(a.currentDoc, "orig-" + page.getName());
+                if (orig.exists()) a.copyFile(orig, page);
+            }
+            a.returnFromEditPublic();
+        });
+        bottom.addView(done);
+        root.addView(bottom);
+        a.content.addView(root);
+    }
+
+    static GradientDrawable borderBg(int color) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(0xFF141414);
+        d.setCornerRadius(12);
+        d.setStroke(4, color);
+        return d;
+    }
+
+    static Bitmap filteredThumb(MainActivity a, File page, int mode) {
+        File tmp = new File(a.getCacheDir(), "filter-thumb.jpg");
+        a.copyFile(page, tmp);
+        if (mode >= 0) ImageOps.applyFilter(tmp, mode);
+        return ImageOps.decodeScaled(tmp, 300);
+    }
+
+    static Bitmap filteredPreview(MainActivity a, File page, int mode) {
+        File tmp = new File(a.getCacheDir(), "filter-preview.jpg");
+        a.copyFile(page, tmp);
+        if (mode >= 0) ImageOps.applyFilter(tmp, mode);
+        return ImageOps.decodeScaled(tmp, 1400);
+    }
 }
