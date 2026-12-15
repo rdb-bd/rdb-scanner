@@ -1816,21 +1816,7 @@ public class MainActivity extends Activity {
     }
 
     void filterDialog(File f, boolean allPages) {
-        String[] items = {t("Enhance (document)", "এনহ্যান্স (ডকুমেন্ট)"),
-                t("Grayscale", "সাদা-কালো ধূসর"), t("Black & white", "সাদা-কালো"),
-                t("Brighten", "উজ্জ্বল করুন"), t("Magic Color", "ম্যাজিক কালার"),
-                t("Remove Shadow", "ছায়া দূর করুন"), t("Sharpen", "শার্প করুন")};
-        String title = allPages ? t("Filter all pages", "সব পৃষ্ঠায় ফিল্টার") : t("Filter", "ফিল্টার");
-        new AlertDialog.Builder(this).setTitle(title).setItems(items, (d, i) -> {
-            if (allPages) {
-                for (File page : pages(currentDoc)) ImageOps.applyFilter(page, i);
-                toast(t("Filter applied to all pages", "সব পৃষ্ঠায় ফিল্টার দেওয়া হয়েছে"));
-            } else {
-                ImageOps.applyFilter(f, i);
-            }
-            if (afterEditAction != null) { Runnable r = afterEditAction; afterEditAction = null; r.run(); }
-            else showEditor();
-        }).show();
+        Screens.showFilters(this, f, allPages);
     }
 
     void cropDialog(File f) {
