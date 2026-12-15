@@ -11,12 +11,13 @@ Inspired by popular scanner apps, built by RDB.BD for everyone. Everything stays
 ## Features
 
 - Scan documents with the camera, or import photos from the gallery
-- Multi-page documents with thumbnails
-- Filters: Enhance, Grayscale, Black & white, Brighten
-- Crop margins and rotate pages
-- Save as A4 PDF to Downloads, or share the PDF anywhere
-- Rename and delete documents
-- English (default) and বাংলা — switch with the button beside Donation
+- Photo direction is fixed automatically, pages never come out sideways
+- Multi-page documents with thumbnails, reorder pages left or right
+- Filters: Enhance, Grayscale, Black & white, Brighten — for one page or all pages at once
+- Auto crop removes empty white margins, plus manual crop and rotate
+- Save as A4 PDF to Downloads, share the PDF, or share pages as images
+- Search documents by name, rename and delete documents
+- English (default) and বাংলা — switch with the button beside Donation, the app remembers your choice
 
 ## Install
 
