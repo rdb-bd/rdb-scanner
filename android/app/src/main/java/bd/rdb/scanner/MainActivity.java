@@ -95,6 +95,8 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         bn = getSharedPreferences("settings", MODE_PRIVATE).getBoolean("bn", false);
+        getWindow().setStatusBarColor(Color.WHITE);
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         docsDir = new File(getFilesDir(), "docs");
         if (!docsDir.exists()) docsDir.mkdirs();
 
@@ -132,7 +134,7 @@ public class MainActivity extends Activity {
         flp.gravity = Gravity.BOTTOM | Gravity.END;
         flp.setMargins(0, 0, dp(20), dp(86));
         fab.setLayoutParams(flp);
-        fab.setOnClickListener(v -> newDocumentThen(this::capture));
+        fab.setOnClickListener(v -> newDocumentThen(() -> openCamera(MODE_SINGLE)));
         frame.addView(fab);
 
         setContentView(frame);
@@ -151,7 +153,15 @@ public class MainActivity extends Activity {
 
     Button button(String s, int bg, int fg) {
         Button b = new Button(this);
-        b.setText(s); b.setTextColor(fg); b.setBackgroundColor(bg);
+        b.setText(s); b.setTextColor(fg);
+        GradientDrawable bgd = new GradientDrawable();
+        bgd.setColor(bg);
+        bgd.setCornerRadius(dp(24));
+        if (bg == 0xFFFFFFFF) bgd.setStroke(1, LINE);
+        b.setBackground(bgd);
+        b.setStateListAnimator(null);
+        b.setMinWidth(0);
+        b.setMinimumWidth(0);
         b.setAllCaps(false); b.setTextSize(15);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -341,7 +351,11 @@ public class MainActivity extends Activity {
             iv.setImageBitmap(iconBitmap(icons[i], color, 96));
             iv.setLayoutParams(new LinearLayout.LayoutParams(dp(26), dp(26)));
             item.addView(iv);
-            item.addView(text(labels[i], 13, color, i == currentTab));
+            TextView navLabel = text(labels[i], 13, color, i == currentTab);
+            navLabel.setGravity(Gravity.CENTER);
+            navLabel.setLayoutParams(new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+            item.addView(navLabel);
             final int tab = i;
             item.setOnClickListener(v -> showTab(tab));
             bottomNav.addView(item);
@@ -740,8 +754,8 @@ public class MainActivity extends Activity {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(14), dp(16), dp(90));
         page.addView(text("RDB Scanner", 26, INK, true));
-        page.addView(text(t("Version 1.1 — free forever, no ads, no watermark.",
-                "ভার্সন 1.1 — চিরদিন ফ্রি, বিজ্ঞাপন ছাড়া, ওয়াটারমার্ক ছাড়া।"), 15, MUTED, false));
+        page.addView(text(t("Version 1.1.1 — free forever, no ads, no watermark.",
+                "ভার্সন 1.1.1 — চিরদিন ফ্রি, বিজ্ঞাপন ছাড়া, ওয়াটারমার্ক ছাড়া।"), 15, MUTED, false));
         TextView about = text(t("Built by RDB.BD, a non-political, non-profit humanitarian platform in Bangladesh. Everything you scan stays on your phone.",
                 "বাংলাদেশের অরাজনৈতিক, অলাভজনক মানবিক প্ল্যাটফর্ম RDB.BD-এর তৈরি। আপনার স্ক্যান করা সবকিছু আপনার ফোনেই থাকে।"), 15, INK, false);
         about.setPadding(0, dp(16), 0, dp(16));
@@ -1005,8 +1019,19 @@ public class MainActivity extends Activity {
             if (results.length > 0 && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED)
                 showCameraScreen(pendingMode);
             else {
-                toast(t("Camera permission is needed to scan", "স্ক্যান করতে ক্যামেরার অনুমতি লাগবে"));
-                capture();
+                new AlertDialog.Builder(this)
+                        .setTitle(t("Camera permission needed", "ক্যামেরার অনুমতি লাগবে"))
+                        .setMessage(t("Allow camera permission in Settings to scan documents.",
+                                "ডকুমেন্ট স্ক্যান করতে সেটিংস থেকে ক্যামেরার অনুমতি দিন।"))
+                        .setPositiveButton(t("Open Settings", "সেটিংস খুলুন"), (d, i) -> {
+                            Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                    Uri.parse("package:" + getPackageName()));
+                            startActivity(intent);
+                        })
+                        .setNegativeButton(t("Cancel", "বাতিল"), (d, i) -> {
+                            if (currentDoc != null && pages(currentDoc).isEmpty()) currentDoc.delete();
+                            showTab(TAB_HOME);
+                        }).show();
             }
         }
     }
@@ -1102,7 +1127,11 @@ public class MainActivity extends Activity {
         batchRow.addView(batchLabel);
         batchDone = button(t("Done", "শেষ"), TEAL, Color.WHITE);
         batchDone.setVisibility(View.GONE);
-        batchDone.setOnClickListener(v -> { closeCameraScreen(); showDoc(); });
+        batchDone.setOnClickListener(v -> {
+            closeCameraScreen();
+            currentPage = Math.max(0, pages(currentDoc).size() - 1);
+            showDoc();
+        });
         batchRow.addView(batchDone);
         bottom.addView(batchRow);
         updateBatchInfo();
@@ -1476,8 +1505,15 @@ public class MainActivity extends Activity {
                     (float) viewWidth / previewSize.getWidth());
             matrix.postScale(scale, scale, cx, cy);
             matrix.postRotate(90 * (rotation - 2), cx, cy);
-        } else if (rotation == android.view.Surface.ROTATION_180) {
-            matrix.postRotate(180, cx, cy);
+        } else {
+            // Portrait: preview buffer is landscape, scale to fill and center-crop.
+            float previewAspect = (float) previewSize.getHeight() / previewSize.getWidth();
+            float viewAspect = (float) viewWidth / viewHeight;
+            float scaleX = 1f, scaleY = 1f;
+            if (viewAspect > previewAspect) scaleY = viewAspect / previewAspect;
+            else scaleX = previewAspect / viewAspect;
+            matrix.setScale(scaleX, scaleY, cx, cy);
+            if (rotation == android.view.Surface.ROTATION_180) matrix.postRotate(180, cx, cy);
         }
         textureView.setTransform(matrix);
     }
