@@ -9,6 +9,7 @@ import android.net.Uri;
 import android.content.SharedPreferences;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.RectF;
 import android.graphics.Paint;
 import android.graphics.Canvas;
