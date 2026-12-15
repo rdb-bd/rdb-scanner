@@ -1,1 +1,380 @@
-cGFja2FnZSBiZC5yZGIuc2Nhbm5lcjsKCmltcG9ydCBhbmRyb2lkLmdyYXBoaWNzLkJpdG1hcDsKaW1wb3J0IGFuZHJvaWQuZ3JhcGhpY3MuQ2FudmFzOwppbXBvcnQgYW5kcm9pZC5ncmFwaGljcy5Db2xvcjsKaW1wb3J0IGFuZHJvaWQuZ3JhcGhpY3MuTWF0cml4OwppbXBvcnQgYW5kcm9pZC5ncmFwaGljcy5QYWludDsKaW1wb3J0IGFuZHJvaWQuZ3JhcGhpY3MuUGF0aDsKaW1wb3J0IGFuZHJvaWQuZ3JhcGhpY3MuUmVjdEY7CmltcG9ydCBhbmRyb2lkLnZpZXcuTW90aW9uRXZlbnQ7CmltcG9ydCBhbmRyb2lkLnZpZXcuVmlldzsKCmltcG9ydCBqYXZhLnV0aWwuQXJyYXlMaXN0OwppbXBvcnQgamF2YS51dGlsLkxpc3Q7CgovKiogRHJhd2luZyBzdXJmYWNlIChzaWduYXR1cmUvYW5ub3RhdGlvbikgYW5kIDQtY29ybmVyIGNyb3AgZWRpdG9yLiAqLwogICAgLy8gRHJhd2luZyBzdXJmYWNlIGZvciBzaWduYXR1cmUgYW5kIGFubm90YXRpb24uCiAgICBjbGFzcyBEcmF3VmlldyBleHRlbmRzIFZpZXcgewogICAgICAgIGludCBkcFB4KGludCB2KSB7IHJldHVybiAoaW50KSAodiAqIGdldFJlc291cmNlcygpLmdldERpc3BsYXlNZXRyaWNzKCkuZGVuc2l0eSk7IH0KICAgICAgICBmaW5hbCBCaXRtYXAgYmFzZTsKICAgICAgICBmaW5hbCBMaXN0PFBhdGg+IHBhdGhzID0gbmV3IEFycmF5TGlzdDw+KCk7CiAgICAgICAgZmluYWwgTGlzdDxJbnRlZ2VyPiBwYXRoQ29sb3JzID0gbmV3IEFycmF5TGlzdDw+KCk7CiAgICAgICAgUGF0aCBjdXJyZW50OwogICAgICAgIGludCBjb2xvciA9IDB4RkYxNDE2MTM7CiAgICAgICAgZmluYWwgUGFpbnQgcGFpbnQgPSBuZXcgUGFpbnQoUGFpbnQuQU5USV9BTElBU19GTEFHKTsKCiAgICAgICAgRHJhd1ZpZXcoYW5kcm9pZC5jb250ZW50LkNvbnRleHQgY3R4LCBCaXRtYXAgYmFzZSkgewogICAgICAgICAgICBzdXBlcihjdHgpOwogICAgICAgICAgICB0aGlzLmJhc2UgPSBiYXNlOwogICAgICAgICAgICBwYWludC5zZXRTdHlsZShQYWludC5TdHlsZS5TVFJPS0UpOwogICAgICAgICAgICBwYWludC5zZXRTdHJva2VDYXAoUGFpbnQuQ2FwLlJPVU5EKTsKICAgICAgICAgICAgcGFpbnQuc2V0U3Ryb2tlSm9pbihQYWludC5Kb2luLlJPVU5EKTsKICAgICAgICB9CgogICAgICAgIHZvaWQgc2V0Q29sb3IoaW50IGMpIHsgY29sb3IgPSBjOyB9CiAgICAgICAgdm9pZCBjbGVhcigpIHsgcGF0aHMuY2xlYXIoKTsgcGF0aENvbG9ycy5jbGVhcigpOyBpbnZhbGlkYXRlKCk7IH0KICAgICAgICB2b2lkIHVuZG8oKSB7CiAgICAgICAgICAgIGlmICghcGF0aHMuaXNFbXB0eSgpKSB7CiAgICAgICAgICAgICAgICBwYXRocy5yZW1vdmUocGF0aHMuc2l6ZSgpIC0gMSk7CiAgICAgICAgICAgICAgICBwYXRoQ29sb3JzLnJlbW92ZShwYXRoQ29sb3JzLnNpemUoKSAtIDEpOwogICAgICAgICAgICAgICAgaW52YWxpZGF0ZSgpOwogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICBmbG9hdCBzY2FsZVgoKSB7IHJldHVybiBiYXNlID09IG51bGwgPyAxZiA6IChmbG9hdCkgZ2V0V2lkdGgoKSAvIGJhc2UuZ2V0V2lkdGgoKTsgfQogICAgICAgIGZsb2F0IHNjYWxlWSgpIHsgcmV0dXJuIGJhc2UgPT0gbnVsbCA/IDFmIDogKGZsb2F0KSBnZXRIZWlnaHQoKSAvIGJhc2UuZ2V0SGVpZ2h0KCk7IH0KICAgICAgICBmbG9hdCBkcmF3U2NhbGUoKSB7IHJldHVybiBNYXRoLm1pbihzY2FsZVgoKSwgc2NhbGVZKCkpOyB9CiAgICAgICAgZmxvYXQgb2Zmc2V0WCgpIHsgcmV0dXJuIGJhc2UgPT0gbnVsbCA/IDAgOiAoZ2V0V2lkdGgoKSAtIGJhc2UuZ2V0V2lkdGgoKSAqIGRyYXdTY2FsZSgpKSAvIDJmOyB9CiAgICAgICAgZmxvYXQgb2Zmc2V0WSgpIHsgcmV0dXJuIGJhc2UgPT0gbnVsbCA/IDAgOiAoZ2V0SGVpZ2h0KCkgLSBiYXNlLmdldEhlaWdodCgpICogZHJhd1NjYWxlKCkpIC8gMmY7IH0KCiAgICAgICAgQE92ZXJyaWRlIHByb3RlY3RlZCB2b2lkIG9uRHJhdyhDYW52YXMgY2FudmFzKSB7CiAgICAgICAgICAgIHN1cGVyLm9uRHJhdyhjYW52YXMpOwogICAgICAgICAgICBpZiAoYmFzZSAhPSBudWxsKSB7CiAgICAgICAgICAgICAgICBjYW52YXMuc2F2ZSgpOwogICAgICAgICAgICAgICAgY2FudmFzLnRyYW5zbGF0ZShvZmZzZXRYKCksIG9mZnNldFkoKSk7CiAgICAgICAgICAgICAgICBjYW52YXMuc2NhbGUoZHJhd1NjYWxlKCksIGRyYXdTY2FsZSgpKTsKICAgICAgICAgICAgICAgIGNhbnZhcy5kcmF3Qml0bWFwKGJhc2UsIDAsIDAsIG5ldyBQYWludChQYWludC5GSUxURVJfQklUTUFQX0ZMQUcpKTsKICAgICAgICAgICAgICAgIGNhbnZhcy5yZXN0b3JlKCk7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgcGFpbnQuc2V0U3Ryb2tlV2lkdGgoZHBQeCgzKSk7CiAgICAgICAgICAgIGZvciAoaW50IGkgPSAwOyBpIDwgcGF0aHMuc2l6ZSgpOyBpKyspIHsKICAgICAgICAgICAgICAgIHBhaW50LnNldENvbG9yKHBhdGhDb2xvcnMuZ2V0KGkpKTsKICAgICAgICAgICAgICAgIGNhbnZhcy5kcmF3UGF0aChwYXRocy5nZXQoaSksIHBhaW50KTsKICAgICAgICAgICAgfQogICAgICAgICAgICBpZiAoY3VycmVudCAhPSBudWxsKSB7CiAgICAgICAgICAgICAgICBwYWludC5zZXRDb2xvcihjb2xvcik7CiAgICAgICAgICAgICAgICBjYW52YXMuZHJhd1BhdGgoY3VycmVudCwgcGFpbnQpOwogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICBAT3ZlcnJpZGUgcHVibGljIGJvb2xlYW4gb25Ub3VjaEV2ZW50KE1vdGlvbkV2ZW50IGUpIHsKICAgICAgICAgICAgZmxvYXQgeCA9IGUuZ2V0WCgpLCB5ID0gZS5nZXRZKCk7CiAgICAgICAgICAgIHN3aXRjaCAoZS5nZXRBY3Rpb24oKSkgewogICAgICAgICAgICAgICAgY2FzZSBNb3Rpb25FdmVudC5BQ1RJT05fRE9XTjoKICAgICAgICAgICAgICAgICAgICBjdXJyZW50ID0gbmV3IFBhdGgoKTsKICAgICAgICAgICAgICAgICAgICBjdXJyZW50Lm1vdmVUbyh4LCB5KTsKICAgICAgICAgICAgICAgICAgICBicmVhazsKICAgICAgICAgICAgICAgIGNhc2UgTW90aW9uRXZlbnQuQUNUSU9OX01PVkU6CiAgICAgICAgICAgICAgICAgICAgaWYgKGN1cnJlbnQgIT0gbnVsbCkgY3VycmVudC5saW5lVG8oeCwgeSk7CiAgICAgICAgICAgICAgICAgICAgYnJlYWs7CiAgICAgICAgICAgICAgICBjYXNlIE1vdGlvbkV2ZW50LkFDVElPTl9VUDoKICAgICAgICAgICAgICAgICAgICBpZiAoY3VycmVudCAhPSBudWxsKSB7CiAgICAgICAgICAgICAgICAgICAgICAgIHBhdGhzLmFkZChjdXJyZW50KTsKICAgICAgICAgICAgICAgICAgICAgICAgcGF0aENvbG9ycy5hZGQoY29sb3IpOwogICAgICAgICAgICAgICAgICAgICAgICBjdXJyZW50ID0gbnVsbDsKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgICAgYnJlYWs7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgaW52YWxpZGF0ZSgpOwogICAgICAgICAgICByZXR1cm4gdHJ1ZTsKICAgICAgICB9CgogICAgICAgIEJpdG1hcCByZW5kZXJUcmFuc3BhcmVudCgpIHsKICAgICAgICAgICAgQml0bWFwIG91dCA9IEJpdG1hcC5jcmVhdGVCaXRtYXAoTWF0aC5tYXgoMSwgZ2V0V2lkdGgoKSksIE1hdGgubWF4KDEsIGdldEhlaWdodCgpKSwKICAgICAgICAgICAgICAgICAgICBCaXRtYXAuQ29uZmlnLkFSR0JfODg4OCk7CiAgICAgICAgICAgIENhbnZhcyBjYW52YXMgPSBuZXcgQ2FudmFzKG91dCk7CiAgICAgICAgICAgIHBhaW50LnNldFN0cm9rZVdpZHRoKGRwUHgoMykpOwogICAgICAgICAgICBmb3IgKGludCBpID0gMDsgaSA8IHBhdGhzLnNpemUoKTsgaSsrKSB7CiAgICAgICAgICAgICAgICBwYWludC5zZXRDb2xvcihwYXRoQ29sb3JzLmdldChpKSk7CiAgICAgICAgICAgICAgICBjYW52YXMuZHJhd1BhdGgocGF0aHMuZ2V0KGkpLCBwYWludCk7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmV0dXJuIHRyaW1UcmFuc3BhcmVudChvdXQpOwogICAgICAgIH0KCiAgICAgICAgQml0bWFwIHRyaW1UcmFuc3BhcmVudChCaXRtYXAgYm1wKSB7CiAgICAgICAgICAgIGludCB3ID0gYm1wLmdldFdpZHRoKCksIGggPSBibXAuZ2V0SGVpZ2h0KCk7CiAgICAgICAgICAgIGludCBsZWZ0ID0gdywgcmlnaHQgPSAtMSwgdG9wID0gaCwgYm90dG9tID0gLTE7CiAgICAgICAgICAgIGludFtdIHB4ID0gbmV3IGludFt3ICogaF07CiAgICAgICAgICAgIGJtcC5nZXRQaXhlbHMocHgsIDAsIHcsIDAsIDAsIHcsIGgpOwogICAgICAgICAgICBmb3IgKGludCB5ID0gMDsgeSA8IGg7IHkrKykKICAgICAgICAgICAgICAgIGZvciAoaW50IHggPSAwOyB4IDwgdzsgeCsrKQogICAgICAgICAgICAgICAgICAgIGlmIChDb2xvci5hbHBoYShweFt5ICogdyArIHhdKSA+IDEwKSB7CiAgICAgICAgICAgICAgICAgICAgICAgIGlmICh4IDwgbGVmdCkgbGVmdCA9IHg7CiAgICAgICAgICAgICAgICAgICAgICAgIGlmICh4ID4gcmlnaHQpIHJpZ2h0ID0geDsKICAgICAgICAgICAgICAgICAgICAgICAgaWYgKHkgPCB0b3ApIHRvcCA9IHk7CiAgICAgICAgICAgICAgICAgICAgICAgIGlmICh5ID4gYm90dG9tKSBib3R0b20gPSB5OwogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgaWYgKHJpZ2h0IDwgMCkgcmV0dXJuIGJtcDsKICAgICAgICAgICAgaW50IHBhZCA9IGRwUHgoOCk7CiAgICAgICAgICAgIGxlZnQgPSBNYXRoLm1heCgwLCBsZWZ0IC0gcGFkKTsgdG9wID0gTWF0aC5tYXgoMCwgdG9wIC0gcGFkKTsKICAgICAgICAgICAgcmlnaHQgPSBNYXRoLm1pbih3IC0gMSwgcmlnaHQgKyBwYWQpOyBib3R0b20gPSBNYXRoLm1pbihoIC0gMSwgYm90dG9tICsgcGFkKTsKICAgICAgICAgICAgcmV0dXJuIEJpdG1hcC5jcmVhdGVCaXRtYXAoYm1wLCBsZWZ0LCB0b3AsIHJpZ2h0IC0gbGVmdCArIDEsIGJvdHRvbSAtIHRvcCArIDEpOwogICAgICAgIH0KCiAgICAgICAgQml0bWFwIHJlbmRlckZsYXR0ZW5lZCgpIHsKICAgICAgICAgICAgQml0bWFwIG91dCA9IGJhc2UuY29weShCaXRtYXAuQ29uZmlnLkFSR0JfODg4OCwgdHJ1ZSk7CiAgICAgICAgICAgIENhbnZhcyBjYW52YXMgPSBuZXcgQ2FudmFzKG91dCk7CiAgICAgICAgICAgIGZsb2F0IHMgPSBkcmF3U2NhbGUoKTsKICAgICAgICAgICAgcGFpbnQuc2V0U3Ryb2tlV2lkdGgoZHBQeCgzKSAvIE1hdGgubWF4KDAuMDFmLCBzKSk7CiAgICAgICAgICAgIGZvciAoaW50IGkgPSAwOyBpIDwgcGF0aHMuc2l6ZSgpOyBpKyspIHsKICAgICAgICAgICAgICAgIHBhaW50LnNldENvbG9yKHBhdGhDb2xvcnMuZ2V0KGkpKTsKICAgICAgICAgICAgICAgIFBhdGggc2NhbGVkID0gbmV3IFBhdGgocGF0aHMuZ2V0KGkpKTsKICAgICAgICAgICAgICAgIE1hdHJpeCBtID0gbmV3IE1hdHJpeCgpOwogICAgICAgICAgICAgICAgbS5wb3N0VHJhbnNsYXRlKC1vZmZzZXRYKCksIC1vZmZzZXRZKCkpOwogICAgICAgICAgICAgICAgbS5wb3N0U2NhbGUoMWYgLyBzLCAxZiAvIHMpOwogICAgICAgICAgICAgICAgc2NhbGVkLnRyYW5zZm9ybShtKTsKICAgICAgICAgICAgICAgIGNhbnZhcy5kcmF3UGF0aChzY2FsZWQsIHBhaW50KTsKICAgICAgICAgICAgfQogICAgICAgICAgICByZXR1cm4gb3V0OwogICAgICAgIH0KICAgIH0KCiAgICAvLyBGb3VyIGRyYWdnYWJsZSBjb3JuZXJzIGZvciBwZXJzcGVjdGl2ZSBjcm9wLgogICAgY2xhc3MgQ3JvcFZpZXcgZXh0ZW5kcyBWaWV3IHsKICAgICAgICBpbnQgZHBQeChpbnQgdikgeyByZXR1cm4gKGludCkgKHYgKiBnZXRSZXNvdXJjZXMoKS5nZXREaXNwbGF5TWV0cmljcygpLmRlbnNpdHkpOyB9CiAgICAgICAgZmluYWwgQml0bWFwIGJtcDsKICAgICAgICBmaW5hbCBmbG9hdFtdW10gY29ybmVycyA9IG5ldyBmbG9hdFs0XVsyXTsgLy8gVEwgVFIgQlIgQkwgaW4gYml0bWFwIGNvb3JkcwogICAgICAgIGludCBkcmFnZ2luZyA9IC0xOwoKICAgICAgICBDcm9wVmlldyhhbmRyb2lkLmNvbnRlbnQuQ29udGV4dCBjdHgsIEJpdG1hcCBibXApIHsKICAgICAgICAgICAgc3VwZXIoY3R4KTsKICAgICAgICAgICAgdGhpcy5ibXAgPSBibXA7CiAgICAgICAgICAgIGZsb2F0IG14ID0gYm1wLmdldFdpZHRoKCkgKiAwLjA4ZiwgbXkgPSBibXAuZ2V0SGVpZ2h0KCkgKiAwLjA4ZjsKICAgICAgICAgICAgY29ybmVyc1swXSA9IG5ldyBmbG9hdFtde214LCBteX07CiAgICAgICAgICAgIGNvcm5lcnNbMV0gPSBuZXcgZmxvYXRbXXtibXAuZ2V0V2lkdGgoKSAtIG14LCBteX07CiAgICAgICAgICAgIGNvcm5lcnNbMl0gPSBuZXcgZmxvYXRbXXtibXAuZ2V0V2lkdGgoKSAtIG14LCBibXAuZ2V0SGVpZ2h0KCkgLSBteX07CiAgICAgICAgICAgIGNvcm5lcnNbM10gPSBuZXcgZmxvYXRbXXtteCwgYm1wLmdldEhlaWdodCgpIC0gbXl9OwogICAgICAgIH0KCiAgICAgICAgZmxvYXQgc2NhbGUoKSB7CiAgICAgICAgICAgIHJldHVybiBNYXRoLm1pbigoZmxvYXQpIGdldFdpZHRoKCkgLyBibXAuZ2V0V2lkdGgoKSwKICAgICAgICAgICAgICAgICAgICAoZmxvYXQpIGdldEhlaWdodCgpIC8gYm1wLmdldEhlaWdodCgpKTsKICAgICAgICB9CiAgICAgICAgZmxvYXQgb2Zmc2V0WCgpIHsgcmV0dXJuIChnZXRXaWR0aCgpIC0gYm1wLmdldFdpZHRoKCkgKiBzY2FsZSgpKSAvIDJmOyB9CiAgICAgICAgZmxvYXQgb2Zmc2V0WSgpIHsgcmV0dXJuIChnZXRIZWlnaHQoKSAtIGJtcC5nZXRIZWlnaHQoKSAqIHNjYWxlKCkpIC8gMmY7IH0KICAgICAgICBmbG9hdCB2aWV3WChmbG9hdCBieCkgeyByZXR1cm4gb2Zmc2V0WCgpICsgYnggKiBzY2FsZSgpOyB9CiAgICAgICAgZmxvYXQgdmlld1koZmxvYXQgYnkpIHsgcmV0dXJuIG9mZnNldFkoKSArIGJ5ICogc2NhbGUoKTsgfQoKICAgICAgICBAT3ZlcnJpZGUgcHJvdGVjdGVkIHZvaWQgb25EcmF3KENhbnZhcyBjYW52YXMpIHsKICAgICAgICAgICAgc3VwZXIub25EcmF3KGNhbnZhcyk7CiAgICAgICAgICAgIGNhbnZhcy5zYXZlKCk7CiAgICAgICAgICAgIGNhbnZhcy50cmFuc2xhdGUob2Zmc2V0WCgpLCBvZmZzZXRZKCkpOwogICAgICAgICAgICBjYW52YXMuc2NhbGUoc2NhbGUoKSwgc2NhbGUoKSk7CiAgICAgICAgICAgIGNhbnZhcy5kcmF3Qml0bWFwKGJtcCwgMCwgMCwgbmV3IFBhaW50KFBhaW50LkZJTFRFUl9CSVRNQVBfRkxBRykpOwogICAgICAgICAgICBjYW52YXMucmVzdG9yZSgpOwogICAgICAgICAgICBQYWludCBsaW5lID0gbmV3IFBhaW50KFBhaW50LkFOVElfQUxJQVNfRkxBRyk7CiAgICAgICAgICAgIGxpbmUuc2V0Q29sb3IoTWFpbkFjdGl2aXR5LlRFQUwpOwogICAgICAgICAgICBsaW5lLnNldFN0eWxlKFBhaW50LlN0eWxlLlNUUk9LRSk7CiAgICAgICAgICAgIGxpbmUuc2V0U3Ryb2tlV2lkdGgoZHBQeCgyKSk7CiAgICAgICAgICAgIFBhdGggcXVhZCA9IG5ldyBQYXRoKCk7CiAgICAgICAgICAgIHF1YWQubW92ZVRvKHZpZXdYKGNvcm5lcnNbMF1bMF0pLCB2aWV3WShjb3JuZXJzWzBdWzFdKSk7CiAgICAgICAgICAgIGZvciAoaW50IGkgPSAxOyBpIDwgNDsgaSsrKSBxdWFkLmxpbmVUbyh2aWV3WChjb3JuZXJzW2ldWzBdKSwgdmlld1koY29ybmVyc1tpXVsxXSkpOwogICAgICAgICAgICBxdWFkLmNsb3NlKCk7CiAgICAgICAgICAgIGNhbnZhcy5kcmF3UGF0aChxdWFkLCBsaW5lKTsKICAgICAgICAgICAgUGFpbnQgZG90ID0gbmV3IFBhaW50KFBhaW50LkFOVElfQUxJQVNfRkxBRyk7CiAgICAgICAgICAgIGRvdC5zZXRDb2xvcihNYWluQWN0aXZpdHkuVEVBTCk7CiAgICAgICAgICAgIFBhaW50IHJpbmcgPSBuZXcgUGFpbnQoUGFpbnQuQU5USV9BTElBU19GTEFHKTsKICAgICAgICAgICAgcmluZy5zZXRDb2xvcihDb2xvci5XSElURSk7CiAgICAgICAgICAgIGZvciAoZmxvYXRbXSBjIDogY29ybmVycykgewogICAgICAgICAgICAgICAgY2FudmFzLmRyYXdDaXJjbGUodmlld1goY1swXSksIHZpZXdZKGNbMV0pLCBkcFB4KDE2KSwgcmluZyk7CiAgICAgICAgICAgICAgICBjYW52YXMuZHJhd0NpcmNsZSh2aWV3WChjWzBdKSwgdmlld1koY1sxXSksIGRwUHgoMTEpLCBkb3QpOwogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICBAT3ZlcnJpZGUgcHVibGljIGJvb2xlYW4gb25Ub3VjaEV2ZW50KE1vdGlvbkV2ZW50IGUpIHsKICAgICAgICAgICAgZmxvYXQgeCA9IGUuZ2V0WCgpLCB5ID0gZS5nZXRZKCk7CiAgICAgICAgICAgIHN3aXRjaCAoZS5nZXRBY3Rpb24oKSkgewogICAgICAgICAgICAgICAgY2FzZSBNb3Rpb25FdmVudC5BQ1RJT05fRE9XTjoKICAgICAgICAgICAgICAgICAgICBkcmFnZ2luZyA9IC0xOwogICAgICAgICAgICAgICAgICAgIGRvdWJsZSBiZXN0ID0gZHBQeCg0OCk7CiAgICAgICAgICAgICAgICAgICAgZm9yIChpbnQgaSA9IDA7IGkgPCA0OyBpKyspIHsKICAgICAgICAgICAgICAgICAgICAgICAgZG91YmxlIGQgPSBNYXRoLmh5cG90KHggLSB2aWV3WChjb3JuZXJzW2ldWzBdKSwgeSAtIHZpZXdZKGNvcm5lcnNbaV1bMV0pKTsKICAgICAgICAgICAgICAgICAgICAgICAgaWYgKGQgPCBiZXN0KSB7IGJlc3QgPSBkOyBkcmFnZ2luZyA9IGk7IH0KICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgICAgYnJlYWs7CiAgICAgICAgICAgICAgICBjYXNlIE1vdGlvbkV2ZW50LkFDVElPTl9NT1ZFOgogICAgICAgICAgICAgICAgICAgIGlmIChkcmFnZ2luZyA+PSAwKSB7CiAgICAgICAgICAgICAgICAgICAgICAgIGNvcm5lcnNbZHJhZ2dpbmddWzBdID0gTWF0aC5tYXgoMCwgTWF0aC5taW4oYm1wLmdldFdpZHRoKCksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgKHggLSBvZmZzZXRYKCkpIC8gc2NhbGUoKSkpOwogICAgICAgICAgICAgICAgICAgICAgICBjb3JuZXJzW2RyYWdnaW5nXVsxXSA9IE1hdGgubWF4KDAsIE1hdGgubWluKGJtcC5nZXRIZWlnaHQoKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAoeSAtIG9mZnNldFkoKSkgLyBzY2FsZSgpKSk7CiAgICAgICAgICAgICAgICAgICAgICAgIGludmFsaWRhdGUoKTsKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgICAgYnJlYWs7CiAgICAgICAgICAgICAgICBjYXNlIE1vdGlvbkV2ZW50LkFDVElPTl9VUDoKICAgICAgICAgICAgICAgICAgICBkcmFnZ2luZyA9IC0xOwogICAgICAgICAgICAgICAgICAgIGJyZWFrOwogICAgICAgICAgICB9CiAgICAgICAgICAgIHJldHVybiB0cnVlOwogICAgICAgIH0KCiAgICAgICAgQml0bWFwIHJlbmRlckNyb3BwZWQoKSB7CiAgICAgICAgICAgIGRvdWJsZSB0b3AgPSBJbWFnZU9wcy5kaXN0KGNvcm5lcnNbMF0sIGNvcm5lcnNbMV0pOwogICAgICAgICAgICBkb3VibGUgYm90dG9tID0gSW1hZ2VPcHMuZGlzdChjb3JuZXJzWzNdLCBjb3JuZXJzWzJdKTsKICAgICAgICAgICAgZG91YmxlIGxlZnQgPSBJbWFnZU9wcy5kaXN0KGNvcm5lcnNbMF0sIGNvcm5lcnNbM10pOwogICAgICAgICAgICBkb3VibGUgcmlnaHQgPSBJbWFnZU9wcy5kaXN0KGNvcm5lcnNbMV0sIGNvcm5lcnNbMl0pOwogICAgICAgICAgICBpbnQgb3V0VyA9IChpbnQpIE1hdGgubWluKE1haW5BY3Rpdml0eS5NQVhfSU1BR0VfRElNLCAodG9wICsgYm90dG9tKSAvIDIpOwogICAgICAgICAgICBpbnQgb3V0SCA9IChpbnQpIE1hdGgubWluKE1haW5BY3Rpdml0eS5NQVhfSU1BR0VfRElNLCAobGVmdCArIHJpZ2h0KSAvIDIpOwogICAgICAgICAgICBpZiAob3V0VyA8IDEwMCB8fCBvdXRIIDwgMTAwKSByZXR1cm4gbnVsbDsKICAgICAgICAgICAgZmxvYXRbXSBzcmMgPSB7Y29ybmVyc1swXVswXSwgY29ybmVyc1swXVsxXSwgY29ybmVyc1sxXVswXSwgY29ybmVyc1sxXVsxXSwKICAgICAgICAgICAgICAgICAgICBjb3JuZXJzWzJdWzBdLCBjb3JuZXJzWzJdWzFdLCBjb3JuZXJzWzNdWzBdLCBjb3JuZXJzWzNdWzFdfTsKICAgICAgICAgICAgZmxvYXRbXSBkc3QgPSB7MCwgMCwgb3V0VywgMCwgb3V0Vywgb3V0SCwgMCwgb3V0SH07CiAgICAgICAgICAgIE1hdHJpeCBtID0gbmV3IE1hdHJpeCgpOwogICAgICAgICAgICBpZiAoIW0uc2V0UG9seVRvUG9seShzcmMsIDAsIGRzdCwgMCwgNCkpIHJldHVybiBudWxsOwogICAgICAgICAgICBCaXRtYXAgb3V0ID0gQml0bWFwLmNyZWF0ZUJpdG1hcChvdXRXLCBvdXRILCBCaXRtYXAuQ29uZmlnLkFSR0JfODg4OCk7CiAgICAgICAgICAgIENhbnZhcyBjYW52YXMgPSBuZXcgQ2FudmFzKG91dCk7CiAgICAgICAgICAgIGNhbnZhcy5kcmF3Q29sb3IoQ29sb3IuV0hJVEUpOwogICAgICAgICAgICBjYW52YXMuZHJhd0JpdG1hcChibXAsIG0sIG5ldyBQYWludChQYWludC5GSUxURVJfQklUTUFQX0ZMQUcgfCBQYWludC5BTlRJX0FMSUFTX0ZMQUcpKTsKICAgICAgICAgICAgcmV0dXJuIG91dDsKICAgICAgICB9CiAgICB9CgovKiogRHJhd24gaWNvbnMsIG5vIGltYWdlIGZpbGVzIG5lZWRlZC4gKi8KZmluYWwgY2xhc3MgVmlld3MgewogICAgcHJpdmF0ZSBWaWV3cygpIHsgfQoKICAgIHN0YXRpYyBCaXRtYXAgaWNvbkJpdG1hcChpbnQgdHlwZSwgaW50IGNvbG9yLCBpbnQgc2l6ZSkgewogICAgICAgIEJpdG1hcCBibXAgPSBCaXRtYXAuY3JlYXRlQml0bWFwKHNpemUsIHNpemUsIEJpdG1hcC5Db25maWcuQVJHQl84ODg4KTsKICAgICAgICBDYW52YXMgYyA9IG5ldyBDYW52YXMoYm1wKTsKICAgICAgICBQYWludCBwID0gbmV3IFBhaW50KFBhaW50LkFOVElfQUxJQVNfRkxBRyk7CiAgICAgICAgcC5zZXRDb2xvcihjb2xvcik7CiAgICAgICAgcC5zZXRTdHlsZShQYWludC5TdHlsZS5TVFJPS0UpOwogICAgICAgIHAuc2V0U3Ryb2tlV2lkdGgoc2l6ZSAqIDAuMDdmKTsKICAgICAgICBwLnNldFN0cm9rZUNhcChQYWludC5DYXAuUk9VTkQpOwogICAgICAgIGZsb2F0IHMgPSBzaXplOwogICAgICAgIHN3aXRjaCAodHlwZSkgewogICAgICAgICAgICBjYXNlIE1haW5BY3Rpdml0eS5JQ09OX1NDQU46IHsKICAgICAgICAgICAgICAgIGZsb2F0IG0gPSBzICogMC4xOGYsIGwgPSBzICogMC4yNGY7CiAgICAgICAgICAgICAgICBjLmRyYXdMaW5lKG0sIG0gKyBsLCBtLCBtLCBwKTsgYy5kcmF3TGluZShtLCBtLCBtICsgbCwgbSwgcCk7CiAgICAgICAgICAgICAgICBjLmRyYXdMaW5lKHMgLSBtIC0gbCwgbSwgcyAtIG0sIG0sIHApOyBjLmRyYXdMaW5lKHMgLSBtLCBtLCBzIC0gbSwgbSArIGwsIHApOwogICAgICAgICAgICAgICAgYy5kcmF3TGluZShzIC0gbSwgcyAtIG0gLSBsLCBzIC0gbSwgcyAtIG0sIHApOyBjLmRyYXdMaW5lKHMgLSBtLCBzIC0gbSwgcyAtIG0gLSBsLCBzIC0gbSwgcCk7CiAgICAgICAgICAgICAgICBjLmRyYXdMaW5lKG0gKyBsLCBzIC0gbSwgbSwgcyAtIG0sIHApOyBjLmRyYXdMaW5lKG0sIHMgLSBtLCBtLCBzIC0gbSAtIGwsIHApOwogICAgICAgICAgICAgICAgYy5kcmF3TGluZShzICogMC4zZiwgcyAqIDAuNWYsIHMgKiAwLjdmLCBzICogMC41ZiwgcCk7CiAgICAgICAgICAgICAgICBicmVhazsKICAgICAgICAgICAgfQogICAgICAgICAgICBjYXNlIE1haW5BY3Rpdml0eS5JQ09OX1BERjogY2FzZSBNYWluQWN0aXZpdHkuSUNPTl9GSUxFUzogewogICAgICAgICAgICAgICAgUmVjdEYgciA9IG5ldyBSZWN0RihzICogMC4yNmYsIHMgKiAwLjE0ZiwgcyAqIDAuNzRmLCBzICogMC44NmYpOwogICAgICAgICAgICAgICAgYy5kcmF3Um91bmRSZWN0KHIsIHMgKiAwLjA2ZiwgcyAqIDAuMDZmLCBwKTsKICAgICAgICAgICAgICAgIGlmICh0eXBlID09IElDT05fUERGKSB7CiAgICAgICAgICAgICAgICAgICAgcC5zZXRTdHlsZShQYWludC5TdHlsZS5GSUxMKTsKICAgICAgICAgICAgICAgICAgICBwLnNldFRleHRTaXplKHMgKiAwLjI0Zik7CiAgICAgICAgICAgICAgICAgICAgcC5zZXRUeXBlZmFjZShhbmRyb2lkLmdyYXBoaWNzLlR5cGVmYWNlLkRFRkFVTFRfQk9MRCk7CiAgICAgICAgICAgICAgICAgICAgcC5zZXRUZXh0QWxpZ24oUGFpbnQuQWxpZ24uQ0VOVEVSKTsKICAgICAgICAgICAgICAgICAgICBjLmRyYXdUZXh0KCJQREYiLCBzICogMC41ZiwgcyAqIDAuNmYsIHApOwogICAgICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgICAgICBjLmRyYXdMaW5lKHMgKiAwLjM4ZiwgcyAqIDAuMzhmLCBzICogMC42MmYsIHMgKiAwLjM4ZiwgcCk7CiAgICAgICAgICAgICAgICAgICAgYy5kcmF3TGluZShzICogMC4zOGYsIHMgKiAwLjUyZiwgcyAqIDAuNjJmLCBzICogMC41MmYsIHApOwogICAgICAgICAgICAgICAgICAgIGMuZHJhd0xpbmUocyAqIDAuMzhmLCBzICogMC42NmYsIHMgKiAwLjU0ZiwgcyAqIDAuNjZmLCBwKTsKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGJyZWFrOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGNhc2UgTWFpbkFjdGl2aXR5LklDT05fSU1BR0U6IHsKICAgICAgICAgICAgICAgIFJlY3RGIHIgPSBuZXcgUmVjdEYocyAqIDAuMTRmLCBzICogMC4yZiwgcyAqIDAuODZmLCBzICogMC44Zik7CiAgICAgICAgICAgICAgICBjLmRyYXdSb3VuZFJlY3QociwgcyAqIDAuMDZmLCBzICogMC4wNmYsIHApOwogICAgICAgICAgICAgICAgcC5zZXRTdHlsZShQYWludC5TdHlsZS5GSUxMKTsKICAgICAgICAgICAgICAgIGMuZHJhd0NpcmNsZShzICogMC4zNGYsIHMgKiAwLjM4ZiwgcyAqIDAuMDdmLCBwKTsKICAgICAgICAgICAgICAgIFBhdGggcGF0aCA9IG5ldyBQYXRoKCk7CiAgICAgICAgICAgICAgICBwYXRoLm1vdmVUbyhzICogMC4xOGYsIHMgKiAwLjc2Zik7CiAgICAgICAgICAgICAgICBwYXRoLmxpbmVUbyhzICogMC40NGYsIHMgKiAwLjQ4Zik7CiAgICAgICAgICAgICAgICBwYXRoLmxpbmVUbyhzICogMC42ZiwgcyAqIDAuNjRmKTsKICAgICAgICAgICAgICAgIHBhdGgubGluZVRvKHMgKiAwLjdmLCBzICogMC41NGYpOwogICAgICAgICAgICAgICAgcGF0aC5saW5lVG8ocyAqIDAuODJmLCBzICogMC43NmYpOwogICAgICAgICAgICAgICAgcGF0aC5jbG9zZSgpOwogICAgICAgICAgICAgICAgYy5kcmF3UGF0aChwYXRoLCBwKTsKICAgICAgICAgICAgICAgIGJyZWFrOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGNhc2UgTWFpbkFjdGl2aXR5LklDT05fRk9MREVSOiB7CiAgICAgICAgICAgICAgICBQYXRoIHBhdGggPSBuZXcgUGF0aCgpOwogICAgICAgICAgICAgICAgcGF0aC5tb3ZlVG8ocyAqIDAuMTRmLCBzICogMC4zZik7CiAgICAgICAgICAgICAgICBwYXRoLmxpbmVUbyhzICogMC40MmYsIHMgKiAwLjNmKTsKICAgICAgICAgICAgICAgIHBhdGgubGluZVRvKHMgKiAwLjUyZiwgcyAqIDAuNDJmKTsKICAgICAgICAgICAgICAgIHBhdGgubGluZVRvKHMgKiAwLjg2ZiwgcyAqIDAuNDJmKTsKICAgICAgICAgICAgICAgIHBhdGgubGluZVRvKHMgKiAwLjg2ZiwgcyAqIDAuNzZmKTsKICAgICAgICAgICAgICAgIHBhdGgubGluZVRvKHMgKiAwLjE0ZiwgcyAqIDAuNzZmKTsKICAgICAgICAgICAgICAgIHBhdGguY2xvc2UoKTsKICAgICAgICAgICAgICAgIGMuZHJhd1BhdGgocGF0aCwgcCk7CiAgICAgICAgICAgICAgICBicmVhazsKICAgICAgICAgICAgfQogICAgICAgICAgICBjYXNlIE1haW5BY3Rpdml0eS5JQ09OX0lEOiB7CiAgICAgICAgICAgICAgICBSZWN0RiByID0gbmV3IFJlY3RGKHMgKiAwLjEyZiwgcyAqIDAuMjRmLCBzICogMC44OGYsIHMgKiAwLjc2Zik7CiAgICAgICAgICAgICAgICBjLmRyYXdSb3VuZFJlY3QociwgcyAqIDAuMDZmLCBzICogMC4wNmYsIHApOwogICAgICAgICAgICAgICAgcC5zZXRTdHlsZShQYWludC5TdHlsZS5GSUxMKTsKICAgICAgICAgICAgICAgIGMuZHJhd0NpcmNsZShzICogMC4zMmYsIHMgKiAwLjQ0ZiwgcyAqIDAuMDlmLCBwKTsKICAgICAgICAgICAgICAgIGMuZHJhd1JvdW5kUmVjdChuZXcgUmVjdEYocyAqIDAuMmYsIHMgKiAwLjU4ZiwgcyAqIDAuNDRmLCBzICogMC42OGYpLCBzICogMC4wNGYsIHMgKiAwLjA0ZiwgcCk7CiAgICAgICAgICAgICAgICBwLnNldFN0eWxlKFBhaW50LlN0eWxlLlNUUk9LRSk7CiAgICAgICAgICAgICAgICBjLmRyYXdMaW5lKHMgKiAwLjU0ZiwgcyAqIDAuNGYsIHMgKiAwLjc4ZiwgcyAqIDAuNGYsIHApOwogICAgICAgICAgICAgICAgYy5kcmF3TGluZShzICogMC41NGYsIHMgKiAwLjU0ZiwgcyAqIDAuNzhmLCBzICogMC41NGYsIHApOwogICAgICAgICAgICAgICAgYnJlYWs7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgY2FzZSBNYWluQWN0aXZpdHkuSUNPTl9URVhUOiB7CiAgICAgICAgICAgICAgICBwLnNldFN0eWxlKFBhaW50LlN0eWxlLkZJTEwpOwogICAgICAgICAgICAgICAgcC5zZXRUZXh0U2l6ZShzICogMC43MmYpOwogICAgICAgICAgICAgICAgcC5zZXRUeXBlZmFjZShhbmRyb2lkLmdyYXBoaWNzLlR5cGVmYWNlLkRFRkFVTFRfQk9MRCk7CiAgICAgICAgICAgICAgICBwLnNldFRleHRBbGlnbihQYWludC5BbGlnbi5DRU5URVIpOwogICAgICAgICAgICAgICAgYy5kcmF3VGV4dCgiVCIsIHMgKiAwLjVmLCBzICogMC43NmYsIHApOwogICAgICAgICAgICAgICAgYnJlYWs7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgY2FzZSBNYWluQWN0aXZpdHkuSUNPTl9IRUFSVDogewogICAgICAgICAgICAgICAgcC5zZXRTdHlsZShQYWludC5TdHlsZS5GSUxMKTsKICAgICAgICAgICAgICAgIFBhdGggcGF0aCA9IG5ldyBQYXRoKCk7CiAgICAgICAgICAgICAgICBwYXRoLm1vdmVUbyhzICogMC41ZiwgcyAqIDAuODRmKTsKICAgICAgICAgICAgICAgIHBhdGguY3ViaWNUbyhzICogMC4xZiwgcyAqIDAuNTZmLCBzICogMC4xNmYsIHMgKiAwLjE2ZiwgcyAqIDAuMzhmLCBzICogMC4xNmYpOwogICAgICAgICAgICAgICAgcGF0aC5jdWJpY1RvKHMgKiAwLjQ2ZiwgcyAqIDAuMTZmLCBzICogMC41ZiwgcyAqIDAuMjRmLCBzICogMC41ZiwgcyAqIDAuM2YpOwogICAgICAgICAgICAgICAgcGF0aC5jdWJpY1RvKHMgKiAwLjVmLCBzICogMC4yNGYsIHMgKiAwLjU0ZiwgcyAqIDAuMTZmLCBzICogMC42MmYsIHMgKiAwLjE2Zik7CiAgICAgICAgICAgICAgICBwYXRoLmN1YmljVG8ocyAqIDAuODRmLCBzICogMC4xNmYsIHMgKiAwLjlmLCBzICogMC41NmYsIHMgKiAwLjVmLCBzICogMC44NGYpOwogICAgICAgICAgICAgICAgYy5kcmF3UGF0aChwYXRoLCBwKTsKICAgICAgICAgICAgICAgIGJyZWFrOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGNhc2UgTWFpbkFjdGl2aXR5LklDT05fR1JJRDogewogICAgICAgICAgICAgICAgcC5zZXRTdHlsZShQYWludC5TdHlsZS5GSUxMKTsKICAgICAgICAgICAgICAgIGZsb2F0IG0gPSBzICogMC4xOGYsIGcgPSBzICogMC4wOGYsIHcgPSAocyAtIDIgKiBtIC0gZykgLyAyOwogICAgICAgICAgICAgICAgYy5kcmF3Um91bmRSZWN0KG5ldyBSZWN0RihtLCBtLCBtICsgdywgbSArIHcpLCBzICogMC4wNWYsIHMgKiAwLjA1ZiwgcCk7CiAgICAgICAgICAgICAgICBjLmRyYXdSb3VuZFJlY3QobmV3IFJlY3RGKG0gKyB3ICsgZywgbSwgcyAtIG0sIG0gKyB3KSwgcyAqIDAuMDVmLCBzICogMC4wNWYsIHApOwogICAgICAgICAgICAgICAgYy5kcmF3Um91bmRSZWN0KG5ldyBSZWN0RihtLCBtICsgdyArIGcsIG0gKyB3LCBzIC0gbSksIHMgKiAwLjA1ZiwgcyAqIDAuMDVmLCBwKTsKICAgICAgICAgICAgICAgIGMuZHJhd1JvdW5kUmVjdChuZXcgUmVjdEYobSArIHcgKyBnLCBtICsgdyArIGcsIHMgLSBtLCBzIC0gbSksIHMgKiAwLjA1ZiwgcyAqIDAuMDVmLCBwKTsKICAgICAgICAgICAgICAgIGJyZWFrOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGNhc2UgTWFpbkFjdGl2aXR5LklDT05fQ0FNRVJBOiB7CiAgICAgICAgICAgICAgICBSZWN0RiByID0gbmV3IFJlY3RGKHMgKiAwLjFmLCBzICogMC4zZiwgcyAqIDAuOWYsIHMgKiAwLjc4Zik7CiAgICAgICAgICAgICAgICBjLmRyYXdSb3VuZFJlY3QociwgcyAqIDAuMDhmLCBzICogMC4wOGYsIHApOwogICAgICAgICAgICAgICAgYy5kcmF3TGluZShzICogMC4zNmYsIHMgKiAwLjNmLCBzICogMC40NGYsIHMgKiAwLjE4ZiwgcCk7CiAgICAgICAgICAgICAgICBjLmRyYXdMaW5lKHMgKiAwLjQ0ZiwgcyAqIDAuMThmLCBzICogMC42ZiwgcyAqIDAuMThmLCBwKTsKICAgICAgICAgICAgICAgIGMuZHJhd0xpbmUocyAqIDAuNmYsIHMgKiAwLjE4ZiwgcyAqIDAuNjhmLCBzICogMC4zZiwgcCk7CiAgICAgICAgICAgICAgICBjLmRyYXdDaXJjbGUocyAqIDAuNWYsIHMgKiAwLjU0ZiwgcyAqIDAuMTVmLCBwKTsKICAgICAgICAgICAgICAgIGJyZWFrOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGNhc2UgTWFpbkFjdGl2aXR5LklDT05fSE9NRTogewogICAgICAgICAgICAgICAgUGF0aCBwYXRoID0gbmV3IFBhdGgoKTsKICAgICAgICAgICAgICAgIHBhdGgubW92ZVRvKHMgKiAwLjE2ZiwgcyAqIDAuNDhmKTsKICAgICAgICAgICAgICAgIHBhdGgubGluZVRvKHMgKiAwLjVmLCBzICogMC4xNmYpOwogICAgICAgICAgICAgICAgcGF0aC5saW5lVG8ocyAqIDAuODRmLCBzICogMC40OGYpOwogICAgICAgICAgICAgICAgYy5kcmF3UGF0aChwYXRoLCBwKTsKICAgICAgICAgICAgICAgIGMuZHJhd0xpbmUocyAqIDAuMjZmLCBzICogMC40MmYsIHMgKiAwLjI2ZiwgcyAqIDAuODRmLCBwKTsKICAgICAgICAgICAgICAgIGMuZHJhd0xpbmUocyAqIDAuMjZmLCBzICogMC44NGYsIHMgKiAwLjc0ZiwgcyAqIDAuODRmLCBwKTsKICAgICAgICAgICAgICAgIGMuZHJhd0xpbmUocyAqIDAuNzRmLCBzICogMC44NGYsIHMgKiAwLjc0ZiwgcyAqIDAuNDJmLCBwKTsKICAgICAgICAgICAgICAgIGJyZWFrOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGNhc2UgTWFpbkFjdGl2aXR5LklDT05fTUU6IHsKICAgICAgICAgICAgICAgIGMuZHJhd0NpcmNsZShzICogMC41ZiwgcyAqIDAuMzRmLCBzICogMC4xN2YsIHApOwogICAgICAgICAgICAgICAgUGF0aCBwYXRoID0gbmV3IFBhdGgoKTsKICAgICAgICAgICAgICAgIHBhdGgubW92ZVRvKHMgKiAwLjE4ZiwgcyAqIDAuODZmKTsKICAgICAgICAgICAgICAgIHBhdGguY3ViaWNUbyhzICogMC4yMmYsIHMgKiAwLjYyZiwgcyAqIDAuNzhmLCBzICogMC42MmYsIHMgKiAwLjgyZiwgcyAqIDAuODZmKTsKICAgICAgICAgICAgICAgIGMuZHJhd1BhdGgocGF0aCwgcCk7CiAgICAgICAgICAgICAgICBicmVhazsKICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICByZXR1cm4gYm1wOwogICAgfQoKfQo=
+package bd.rdb.scanner;
+
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Drawing surface (signature/annotation) and 4-corner crop editor. */
+    // Drawing surface for signature and annotation.
+    class DrawView extends View {
+        int dpPx(int v) { return (int) (v * getResources().getDisplayMetrics().density); }
+        final Bitmap base;
+        final List<Path> paths = new ArrayList<>();
+        final List<Integer> pathColors = new ArrayList<>();
+        Path current;
+        int color = 0xFF141613;
+        final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        DrawView(android.content.Context ctx, Bitmap base) {
+            super(ctx);
+            this.base = base;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+        }
+
+        void setColor(int c) { color = c; }
+        void clear() { paths.clear(); pathColors.clear(); invalidate(); }
+        void undo() {
+            if (!paths.isEmpty()) {
+                paths.remove(paths.size() - 1);
+                pathColors.remove(pathColors.size() - 1);
+                invalidate();
+            }
+        }
+
+        float scaleX() { return base == null ? 1f : (float) getWidth() / base.getWidth(); }
+        float scaleY() { return base == null ? 1f : (float) getHeight() / base.getHeight(); }
+        float drawScale() { return Math.min(scaleX(), scaleY()); }
+        float offsetX() { return base == null ? 0 : (getWidth() - base.getWidth() * drawScale()) / 2f; }
+        float offsetY() { return base == null ? 0 : (getHeight() - base.getHeight() * drawScale()) / 2f; }
+
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            if (base != null) {
+                canvas.save();
+                canvas.translate(offsetX(), offsetY());
+                canvas.scale(drawScale(), drawScale());
+                canvas.drawBitmap(base, 0, 0, new Paint(Paint.FILTER_BITMAP_FLAG));
+                canvas.restore();
+            }
+            paint.setStrokeWidth(dpPx(3));
+            for (int i = 0; i < paths.size(); i++) {
+                paint.setColor(pathColors.get(i));
+                canvas.drawPath(paths.get(i), paint);
+            }
+            if (current != null) {
+                paint.setColor(color);
+                canvas.drawPath(current, paint);
+            }
+        }
+
+        @Override public boolean onTouchEvent(MotionEvent e) {
+            float x = e.getX(), y = e.getY();
+            switch (e.getAction()) {
+                case MotionEvent.ACTION_DOWN:
+                    current = new Path();
+                    current.moveTo(x, y);
+                    break;
+                case MotionEvent.ACTION_MOVE:
+                    if (current != null) current.lineTo(x, y);
+                    break;
+                case MotionEvent.ACTION_UP:
+                    if (current != null) {
+                        paths.add(current);
+                        pathColors.add(color);
+                        current = null;
+                    }
+                    break;
+            }
+            invalidate();
+            return true;
+        }
+
+        Bitmap renderTransparent() {
+            Bitmap out = Bitmap.createBitmap(Math.max(1, getWidth()), Math.max(1, getHeight()),
+                    Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(out);
+            paint.setStrokeWidth(dpPx(3));
+            for (int i = 0; i < paths.size(); i++) {
+                paint.setColor(pathColors.get(i));
+                canvas.drawPath(paths.get(i), paint);
+            }
+            return trimTransparent(out);
+        }
+
+        Bitmap trimTransparent(Bitmap bmp) {
+            int w = bmp.getWidth(), h = bmp.getHeight();
+            int left = w, right = -1, top = h, bottom = -1;
+            int[] px = new int[w * h];
+            bmp.getPixels(px, 0, w, 0, 0, w, h);
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                    if (Color.alpha(px[y * w + x]) > 10) {
+                        if (x < left) left = x;
+                        if (x > right) right = x;
+                        if (y < top) top = y;
+                        if (y > bottom) bottom = y;
+                    }
+            if (right < 0) return bmp;
+            int pad = dpPx(8);
+            left = Math.max(0, left - pad); top = Math.max(0, top - pad);
+            right = Math.min(w - 1, right + pad); bottom = Math.min(h - 1, bottom + pad);
+            return Bitmap.createBitmap(bmp, left, top, right - left + 1, bottom - top + 1);
+        }
+
+        Bitmap renderFlattened() {
+            Bitmap out = base.copy(Bitmap.Config.ARGB_8888, true);
+            Canvas canvas = new Canvas(out);
+            float s = drawScale();
+            paint.setStrokeWidth(dpPx(3) / Math.max(0.01f, s));
+            for (int i = 0; i < paths.size(); i++) {
+                paint.setColor(pathColors.get(i));
+                Path scaled = new Path(paths.get(i));
+                Matrix m = new Matrix();
+                m.postTranslate(-offsetX(), -offsetY());
+                m.postScale(1f / s, 1f / s);
+                scaled.transform(m);
+                canvas.drawPath(scaled, paint);
+            }
+            return out;
+        }
+    }
+
+    // Four draggable corners for perspective crop.
+    class CropView extends View {
+        int dpPx(int v) { return (int) (v * getResources().getDisplayMetrics().density); }
+        final Bitmap bmp;
+        final float[][] corners = new float[4][2]; // TL TR BR BL in bitmap coords
+        int dragging = -1;
+
+        CropView(android.content.Context ctx, Bitmap bmp) {
+            super(ctx);
+            this.bmp = bmp;
+            float mx = bmp.getWidth() * 0.08f, my = bmp.getHeight() * 0.08f;
+            corners[0] = new float[]{mx, my};
+            corners[1] = new float[]{bmp.getWidth() - mx, my};
+            corners[2] = new float[]{bmp.getWidth() - mx, bmp.getHeight() - my};
+            corners[3] = new float[]{mx, bmp.getHeight() - my};
+        }
+
+        float scale() {
+            return Math.min((float) getWidth() / bmp.getWidth(),
+                    (float) getHeight() / bmp.getHeight());
+        }
+        float offsetX() { return (getWidth() - bmp.getWidth() * scale()) / 2f; }
+        float offsetY() { return (getHeight() - bmp.getHeight() * scale()) / 2f; }
+        float viewX(float bx) { return offsetX() + bx * scale(); }
+        float viewY(float by) { return offsetY() + by * scale(); }
+
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            canvas.save();
+            canvas.translate(offsetX(), offsetY());
+            canvas.scale(scale(), scale());
+            canvas.drawBitmap(bmp, 0, 0, new Paint(Paint.FILTER_BITMAP_FLAG));
+            canvas.restore();
+            Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
+            line.setColor(MainActivity.TEAL);
+            line.setStyle(Paint.Style.STROKE);
+            line.setStrokeWidth(dpPx(2));
+            Path quad = new Path();
+            quad.moveTo(viewX(corners[0][0]), viewY(corners[0][1]));
+            for (int i = 1; i < 4; i++) quad.lineTo(viewX(corners[i][0]), viewY(corners[i][1]));
+            quad.close();
+            canvas.drawPath(quad, line);
+            Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
+            dot.setColor(MainActivity.TEAL);
+            Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);
+            ring.setColor(Color.WHITE);
+            for (float[] c : corners) {
+                canvas.drawCircle(viewX(c[0]), viewY(c[1]), dpPx(16), ring);
+                canvas.drawCircle(viewX(c[0]), viewY(c[1]), dpPx(11), dot);
+            }
+        }
+
+        @Override public boolean onTouchEvent(MotionEvent e) {
+            float x = e.getX(), y = e.getY();
+            switch (e.getAction()) {
+                case MotionEvent.ACTION_DOWN:
+                    dragging = -1;
+                    double best = dpPx(48);
+                    for (int i = 0; i < 4; i++) {
+                        double d = Math.hypot(x - viewX(corners[i][0]), y - viewY(corners[i][1]));
+                        if (d < best) { best = d; dragging = i; }
+                    }
+                    break;
+                case MotionEvent.ACTION_MOVE:
+                    if (dragging >= 0) {
+                        corners[dragging][0] = Math.max(0, Math.min(bmp.getWidth(),
+                                (x - offsetX()) / scale()));
+                        corners[dragging][1] = Math.max(0, Math.min(bmp.getHeight(),
+                                (y - offsetY()) / scale()));
+                        invalidate();
+                    }
+                    break;
+                case MotionEvent.ACTION_UP:
+                    dragging = -1;
+                    break;
+            }
+            return true;
+        }
+
+        Bitmap renderCropped() {
+            double top = ImageOps.dist(corners[0], corners[1]);
+            double bottom = ImageOps.dist(corners[3], corners[2]);
+            double left = ImageOps.dist(corners[0], corners[3]);
+            double right = ImageOps.dist(corners[1], corners[2]);
+            int outW = (int) Math.min(MainActivity.MAX_IMAGE_DIM, (top + bottom) / 2);
+            int outH = (int) Math.min(MainActivity.MAX_IMAGE_DIM, (left + right) / 2);
+            if (outW < 100 || outH < 100) return null;
+            float[] src = {corners[0][0], corners[0][1], corners[1][0], corners[1][1],
+                    corners[2][0], corners[2][1], corners[3][0], corners[3][1]};
+            float[] dst = {0, 0, outW, 0, outW, outH, 0, outH};
+            Matrix m = new Matrix();
+            if (!m.setPolyToPoly(src, 0, dst, 0, 4)) return null;
+            Bitmap out = Bitmap.createBitmap(outW, outH, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(out);
+            canvas.drawColor(Color.WHITE);
+            canvas.drawBitmap(bmp, m, new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG));
+            return out;
+        }
+    }
+
+/** Drawn icons, no image files needed. */
+final class Views {
+    private Views() { }
+
+    static Bitmap iconBitmap(int type, int color, int size) {
+        Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(bmp);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setColor(color);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(size * 0.07f);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        float s = size;
+        switch (type) {
+            case MainActivity.ICON_SCAN: {
+                float m = s * 0.18f, l = s * 0.24f;
+                c.drawLine(m, m + l, m, m, p); c.drawLine(m, m, m + l, m, p);
+                c.drawLine(s - m - l, m, s - m, m, p); c.drawLine(s - m, m, s - m, m + l, p);
+                c.drawLine(s - m, s - m - l, s - m, s - m, p); c.drawLine(s - m, s - m, s - m - l, s - m, p);
+                c.drawLine(m + l, s - m, m, s - m, p); c.drawLine(m, s - m, m, s - m - l, p);
+                c.drawLine(s * 0.3f, s * 0.5f, s * 0.7f, s * 0.5f, p);
+                break;
+            }
+            case MainActivity.ICON_PDF: case MainActivity.ICON_FILES: {
+                RectF r = new RectF(s * 0.26f, s * 0.14f, s * 0.74f, s * 0.86f);
+                c.drawRoundRect(r, s * 0.06f, s * 0.06f, p);
+                if (type == ICON_PDF) {
+                    p.setStyle(Paint.Style.FILL);
+                    p.setTextSize(s * 0.24f);
+                    p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+                    p.setTextAlign(Paint.Align.CENTER);
+                    c.drawText("PDF", s * 0.5f, s * 0.6f, p);
+                } else {
+                    c.drawLine(s * 0.38f, s * 0.38f, s * 0.62f, s * 0.38f, p);
+                    c.drawLine(s * 0.38f, s * 0.52f, s * 0.62f, s * 0.52f, p);
+                    c.drawLine(s * 0.38f, s * 0.66f, s * 0.54f, s * 0.66f, p);
+                }
+                break;
+            }
+            case MainActivity.ICON_IMAGE: {
+                RectF r = new RectF(s * 0.14f, s * 0.2f, s * 0.86f, s * 0.8f);
+                c.drawRoundRect(r, s * 0.06f, s * 0.06f, p);
+                p.setStyle(Paint.Style.FILL);
+                c.drawCircle(s * 0.34f, s * 0.38f, s * 0.07f, p);
+                Path path = new Path();
+                path.moveTo(s * 0.18f, s * 0.76f);
+                path.lineTo(s * 0.44f, s * 0.48f);
+                path.lineTo(s * 0.6f, s * 0.64f);
+                path.lineTo(s * 0.7f, s * 0.54f);
+                path.lineTo(s * 0.82f, s * 0.76f);
+                path.close();
+                c.drawPath(path, p);
+                break;
+            }
+            case MainActivity.ICON_FOLDER: {
+                Path path = new Path();
+                path.moveTo(s * 0.14f, s * 0.3f);
+                path.lineTo(s * 0.42f, s * 0.3f);
+                path.lineTo(s * 0.52f, s * 0.42f);
+                path.lineTo(s * 0.86f, s * 0.42f);
+                path.lineTo(s * 0.86f, s * 0.76f);
+                path.lineTo(s * 0.14f, s * 0.76f);
+                path.close();
+                c.drawPath(path, p);
+                break;
+            }
+            case MainActivity.ICON_ID: {
+                RectF r = new RectF(s * 0.12f, s * 0.24f, s * 0.88f, s * 0.76f);
+                c.drawRoundRect(r, s * 0.06f, s * 0.06f, p);
+                p.setStyle(Paint.Style.FILL);
+                c.drawCircle(s * 0.32f, s * 0.44f, s * 0.09f, p);
+                c.drawRoundRect(new RectF(s * 0.2f, s * 0.58f, s * 0.44f, s * 0.68f), s * 0.04f, s * 0.04f, p);
+                p.setStyle(Paint.Style.STROKE);
+                c.drawLine(s * 0.54f, s * 0.4f, s * 0.78f, s * 0.4f, p);
+                c.drawLine(s * 0.54f, s * 0.54f, s * 0.78f, s * 0.54f, p);
+                break;
+            }
+            case MainActivity.ICON_TEXT: {
+                p.setStyle(Paint.Style.FILL);
+                p.setTextSize(s * 0.72f);
+                p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+                p.setTextAlign(Paint.Align.CENTER);
+                c.drawText("T", s * 0.5f, s * 0.76f, p);
+                break;
+            }
+            case MainActivity.ICON_HEART: {
+                p.setStyle(Paint.Style.FILL);
+                Path path = new Path();
+                path.moveTo(s * 0.5f, s * 0.84f);
+                path.cubicTo(s * 0.1f, s * 0.56f, s * 0.16f, s * 0.16f, s * 0.38f, s * 0.16f);
+                path.cubicTo(s * 0.46f, s * 0.16f, s * 0.5f, s * 0.24f, s * 0.5f, s * 0.3f);
+                path.cubicTo(s * 0.5f, s * 0.24f, s * 0.54f, s * 0.16f, s * 0.62f, s * 0.16f);
+                path.cubicTo(s * 0.84f, s * 0.16f, s * 0.9f, s * 0.56f, s * 0.5f, s * 0.84f);
+                c.drawPath(path, p);
+                break;
+            }
+            case MainActivity.ICON_GRID: {
+                p.setStyle(Paint.Style.FILL);
+                float m = s * 0.18f, g = s * 0.08f, w = (s - 2 * m - g) / 2;
+                c.drawRoundRect(new RectF(m, m, m + w, m + w), s * 0.05f, s * 0.05f, p);
+                c.drawRoundRect(new RectF(m + w + g, m, s - m, m + w), s * 0.05f, s * 0.05f, p);
+                c.drawRoundRect(new RectF(m, m + w + g, m + w, s - m), s * 0.05f, s * 0.05f, p);
+                c.drawRoundRect(new RectF(m + w + g, m + w + g, s - m, s - m), s * 0.05f, s * 0.05f, p);
+                break;
+            }
+            case MainActivity.ICON_CAMERA: {
+                RectF r = new RectF(s * 0.1f, s * 0.3f, s * 0.9f, s * 0.78f);
+                c.drawRoundRect(r, s * 0.08f, s * 0.08f, p);
+                c.drawLine(s * 0.36f, s * 0.3f, s * 0.44f, s * 0.18f, p);
+                c.drawLine(s * 0.44f, s * 0.18f, s * 0.6f, s * 0.18f, p);
+                c.drawLine(s * 0.6f, s * 0.18f, s * 0.68f, s * 0.3f, p);
+                c.drawCircle(s * 0.5f, s * 0.54f, s * 0.15f, p);
+                break;
+            }
+            case MainActivity.ICON_HOME: {
+                Path path = new Path();
+                path.moveTo(s * 0.16f, s * 0.48f);
+                path.lineTo(s * 0.5f, s * 0.16f);
+                path.lineTo(s * 0.84f, s * 0.48f);
+                c.drawPath(path, p);
+                c.drawLine(s * 0.26f, s * 0.42f, s * 0.26f, s * 0.84f, p);
+                c.drawLine(s * 0.26f, s * 0.84f, s * 0.74f, s * 0.84f, p);
+                c.drawLine(s * 0.74f, s * 0.84f, s * 0.74f, s * 0.42f, p);
+                break;
+            }
+            case MainActivity.ICON_ME: {
+                c.drawCircle(s * 0.5f, s * 0.34f, s * 0.17f, p);
+                Path path = new Path();
+                path.moveTo(s * 0.18f, s * 0.86f);
+                path.cubicTo(s * 0.22f, s * 0.62f, s * 0.78f, s * 0.62f, s * 0.82f, s * 0.86f);
+                c.drawPath(path, p);
+                break;
+            }
+        }
+        return bmp;
+    }
+
+}
