@@ -1,5 +1,47 @@
-
 apply plugin: 'com.android.application'
+
+// Fixed signing key so every build has the same signature and updates
+// install over the old app without uninstalling. The keystore is stored
+// here as base64 and written out during the build.
+def ksFile = file('keystore/rdb.p12')
+if (!ksFile.exists()) {
+    ksFile.parentFile.mkdirs()
+    ksFile.bytes = ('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' +
+        'pDzvb9AEBAgiceujAMupDwICCAA=').decodeBase64()
+}
 
 android {
     namespace 'bd.rdb.scanner'
@@ -8,15 +50,33 @@ android {
         applicationId 'bd.rdb.scanner'
         minSdk 24
         targetSdk 34
-        versionCode 4
-        versionName '1.2'
+        versionCode 5
+        versionName '2.0'
+    }
+    signingConfigs {
+        release {
+            storeFile ksFile
+            storeType 'PKCS12'
+            storePassword 'rdb-scanner-2026'
+            keyAlias 'rdb'
+            keyPassword 'rdb-scanner-2026'
+        }
     }
     buildTypes {
-        release { minifyEnabled false }
-        debug { }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+dependencies {
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
 }
