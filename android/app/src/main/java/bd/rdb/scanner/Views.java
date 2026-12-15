@@ -266,7 +266,7 @@ final class Views {
             case MainActivity.ICON_PDF: case MainActivity.ICON_FILES: {
                 RectF r = new RectF(s * 0.26f, s * 0.14f, s * 0.74f, s * 0.86f);
                 c.drawRoundRect(r, s * 0.06f, s * 0.06f, p);
-                if (type == ICON_PDF) {
+                if (type == MainActivity.ICON_PDF) {
                     p.setStyle(Paint.Style.FILL);
                     p.setTextSize(s * 0.24f);
                     p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
