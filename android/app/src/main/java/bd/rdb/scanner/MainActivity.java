@@ -17,7 +17,9 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.graphics.pdf.PdfDocument;
 import android.graphics.pdf.PdfRenderer;
 import android.media.ExifInterface;
@@ -135,6 +137,7 @@ public class MainActivity extends Activity {
         fab.setImageBitmap(iconBitmap(ICON_CAMERA, Color.WHITE, 120));
         fab.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         fab.setPadding(dp(16), dp(16), dp(16), dp(16));
+        fab.setElevation(dp(8));
         FrameLayout.LayoutParams flp = new FrameLayout.LayoutParams(dp(72), dp(72));
         flp.gravity = Gravity.BOTTOM | Gravity.END;
         flp.setMargins(0, 0, dp(20), dp(86));
@@ -163,7 +166,9 @@ public class MainActivity extends Activity {
         bgd.setColor(bg);
         bgd.setCornerRadius(dp(24));
         if (bg == 0xFFFFFFFF) bgd.setStroke(1, LINE);
-        b.setBackground(bgd);
+        int ripple = (bg == 0xFFFFFFFF) ? 0x22000000 : 0x33FFFFFF;
+        b.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), bgd, null));
+        b.setElevation(dp(2));
         b.setStateListAnimator(null);
         b.setMinWidth(0);
         b.setMinimumWidth(0);
@@ -192,6 +197,14 @@ public class MainActivity extends Activity {
         GradientDrawable d = new GradientDrawable();
         d.setColor(color);
         d.setCornerRadius(dp(radiusDp));
+        return d;
+    }
+
+    GradientDrawable cardBg() {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(Color.WHITE);
+        d.setCornerRadius(dp(16));
+        d.setStroke(1, 0xFFE9E7E1);
         return d;
     }
 
@@ -365,6 +378,12 @@ public class MainActivity extends Activity {
             item.setLayoutParams(new LinearLayout.LayoutParams(0,
                     LinearLayout.LayoutParams.WRAP_CONTENT, 1));
             int color = (i == currentTab) ? TEAL : MUTED;
+            if (i == currentTab) {
+                GradientDrawable pill = new GradientDrawable();
+                pill.setColor(0xFFE3F4F1);
+                pill.setCornerRadius(dp(20));
+                item.setBackground(pill);
+            }
             ImageView iv = new ImageView(this);
             iv.setImageBitmap(iconBitmap(icons[i], color, 96));
             iv.setLayoutParams(new LinearLayout.LayoutParams(dp(26), dp(26)));
@@ -405,6 +424,7 @@ public class MainActivity extends Activity {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(14), dp(16), dp(90));
+        page.setBackgroundColor(0xFFF6F6F4);
 
         // search row + language + donation
         LinearLayout topRow = new LinearLayout(this);
@@ -414,7 +434,12 @@ public class MainActivity extends Activity {
         search.setHint(t("Search", "খুঁজুন"));
         search.setSingleLine(true);
         search.setTextSize(16);
-        search.setBackground(rounded(0xFFF3F2EE, 10));
+        GradientDrawable searchBg = new GradientDrawable();
+        searchBg.setColor(Color.WHITE);
+        searchBg.setCornerRadius(dp(24));
+        searchBg.setStroke(1, 0xFFE9E7E1);
+        search.setBackground(searchBg);
+        search.setElevation(dp(2));
         search.setPadding(dp(16), dp(12), dp(16), dp(12));
         search.setLayoutParams(new LinearLayout.LayoutParams(0,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1));
@@ -493,14 +518,14 @@ public class MainActivity extends Activity {
                 ImageView iv = new ImageView(this);
                 GradientDrawable bg = new GradientDrawable();
                 bg.setShape(GradientDrawable.OVAL);
-                bg.setColor(Color.WHITE);
-                bg.setStroke(1, LINE);
+                int tileColor = (Integer) tiles[idx][2];
+                bg.setColor((tileColor & 0x00FFFFFF) | 0x1A000000);
                 iv.setBackground(bg);
                 iv.setImageBitmap(iconBitmap((Integer) tiles[idx][0], (Integer) tiles[idx][2], 128));
                 iv.setPadding(dp(14), dp(14), dp(14), dp(14));
                 iv.setLayoutParams(new LinearLayout.LayoutParams(dp(64), dp(64)));
                 tile.addView(iv);
-                TextView label = text((String) tiles[idx][1], 14, INK, false);
+                TextView label = text((String) tiles[idx][1], 13, INK, true);
                 label.setGravity(Gravity.CENTER);
                 label.setPadding(0, dp(6), 0, 0);
                 tile.addView(label);
@@ -546,11 +571,6 @@ public class MainActivity extends Activity {
                     && !ocrTextContains(doc, q)) continue;
             shown++;
             list.addView(docRow(doc));
-            View line = new View(this);
-            line.setBackgroundColor(LINE);
-            line.setLayoutParams(new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, 1));
-            list.addView(line);
         }
         if (shown == 0) {
             TextView empty = text(docs.isEmpty()
@@ -582,11 +602,17 @@ public class MainActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(2), dp(12), dp(2), dp(12));
+        row.setPadding(dp(14), dp(14), dp(10), dp(14));
+        row.setBackground(cardBg());
+        row.setElevation(dp(2));
+        LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        rowLp.setMargins(0, dp(5), 0, dp(5));
+        row.setLayoutParams(rowLp);
         List<File> pgs = pages(doc);
         ImageView thumb = new ImageView(this);
         if (!pgs.isEmpty()) thumb.setImageBitmap(ImageOps.decodeScaled(pgs.get(0), 160));
-        thumb.setBackground(rounded(0xFFF3F2EE, 6));
+        thumb.setBackground(rounded(0xFFF3F2EE, 10));
         thumb.setLayoutParams(new LinearLayout.LayoutParams(dp(56), dp(72)));
         thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
         row.addView(thumb);
@@ -595,7 +621,7 @@ public class MainActivity extends Activity {
         info.setPadding(dp(14), 0, dp(8), 0);
         info.setLayoutParams(new LinearLayout.LayoutParams(0,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        TextView name = text(doc.getName(), 17, INK, false);
+        TextView name = text(doc.getName(), 17, INK, true);
         name.setSingleLine(true);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         info.addView(name);
@@ -713,7 +739,12 @@ public class MainActivity extends Activity {
         search.setHint(t("Search documents", "ডকুমেন্ট খুঁজুন"));
         search.setSingleLine(true);
         search.setTextSize(16);
-        search.setBackground(rounded(0xFFF3F2EE, 10));
+        GradientDrawable searchBg = new GradientDrawable();
+        searchBg.setColor(Color.WHITE);
+        searchBg.setCornerRadius(dp(24));
+        searchBg.setStroke(1, 0xFFE9E7E1);
+        search.setBackground(searchBg);
+        search.setElevation(dp(2));
         search.setPadding(dp(16), dp(12), dp(16), dp(12));
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -745,6 +776,7 @@ public class MainActivity extends Activity {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(14), dp(16), dp(90));
+        page.setBackgroundColor(0xFFF6F6F4);
         page.addView(text(t("Tools", "টুলস"), 24, INK, true));
         page.addView(toolGrid());
         String[][] rows = {
@@ -793,6 +825,7 @@ public class MainActivity extends Activity {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(14), dp(16), dp(90));
+        page.setBackgroundColor(0xFFF6F6F4);
         page.addView(text("RDB Scanner", 26, INK, true));
         page.addView(text(t("Version 2.1 — free forever, no ads, no watermark.",
                 "ভার্সন 2.1 — চিরদিন ফ্রি, বিজ্ঞাপন ছাড়া, ওয়াটারমার্ক ছাড়া।"), 15, MUTED, false));
