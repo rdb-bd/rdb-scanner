@@ -10,13 +10,19 @@ Inspired by popular scanner apps, built by RDB.BD for everyone. Everything stays
 
 ## Features
 
+- CamScanner-style home: tool grid, recents, bottom navigation, big scan button
+- In-app camera with modes: Single, Batch, ID Card, Sign, Smart Erase, Word
 - Scan documents with the camera, or import photos from the gallery
-- Multi-page documents with thumbnails
-- Filters: Enhance, Grayscale, Black & white, Brighten
-- Crop margins and rotate pages
-- Save as A4 PDF to Downloads, or share the PDF anywhere
-- Rename and delete documents
-- English (default) and বাংলা — switch with the button beside Donation
+- Import PDF files and turn them into editable documents
+- ID card mode: front and back on one page
+- Merge several documents into one
+- Photo direction is fixed automatically, pages never come out sideways
+- Multi-page documents with thumbnails, reorder pages left or right
+- Filters: Enhance, Grayscale, Black & white, Brighten — for one page or all pages at once
+- Auto crop removes empty white margins, plus manual crop and rotate
+- Save as A4 PDF to Downloads, share the PDF, or share pages as images
+- Search documents by name, rename and delete documents
+- English (default) and বাংলা — switch with the button on the home screen, the app remembers your choice
 
 ## Install
 
