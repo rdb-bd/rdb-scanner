@@ -335,6 +335,7 @@ public class MainActivity extends Activity {
 
     // ---------- Navigation ----------
     void showTab(int tab) {
+        screenState = "home";
         currentTab = tab;
         currentDoc = null;
         bottomNav.setVisibility(View.VISIBLE);
@@ -388,7 +389,7 @@ public class MainActivity extends Activity {
     }
 
     List<File> pages(File doc) {
-        File[] f = doc.listFiles((d, n) -> n.endsWith(".jpg"));
+        File[] f = doc.listFiles((d, n) -> n.startsWith("page-") && n.endsWith(".jpg"));
         List<File> list = new ArrayList<>();
         if (f != null) list.addAll(Arrays.asList(f));
         list.sort(Comparator.comparing(File::getName));
@@ -793,8 +794,8 @@ public class MainActivity extends Activity {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(14), dp(16), dp(90));
         page.addView(text("RDB Scanner", 26, INK, true));
-        page.addView(text(t("Version 2.0 — free forever, no ads, no watermark.",
-                "ভার্সন 2.0 — চিরদিন ফ্রি, বিজ্ঞাপন ছাড়া, ওয়াটারমার্ক ছাড়া।"), 15, MUTED, false));
+        page.addView(text(t("Version 2.1 — free forever, no ads, no watermark.",
+                "ভার্সন 2.1 — চিরদিন ফ্রি, বিজ্ঞাপন ছাড়া, ওয়াটারমার্ক ছাড়া।"), 15, MUTED, false));
         TextView about = text(t("Built by RDB.BD, a non-political, non-profit humanitarian platform in Bangladesh. Everything you scan stays on your phone.",
                 "বাংলাদেশের অরাজনৈতিক, অলাভজনক মানবিক প্ল্যাটফর্ম RDB.BD-এর তৈরি। আপনার স্ক্যান করা সবকিছু আপনার ফোনেই থাকে।"), 15, INK, false);
         about.setPadding(0, dp(16), 0, dp(16));
@@ -948,7 +949,7 @@ public class MainActivity extends Activity {
         tmp.renameTo(new File(currentDoc,
                 String.format(Locale.ENGLISH, "page-%03d.jpg", currentPage + 2)));
         currentPage++;
-        showDoc();
+        showEditor();
     }
 
     // ---------- Create / capture / import ----------
@@ -1006,13 +1007,13 @@ public class MainActivity extends Activity {
         super.onActivityResult(req, res, data);
         if (res != RESULT_OK) {
             if (currentDoc != null && pages(currentDoc).isEmpty()) { currentDoc.delete(); showTab(TAB_HOME); }
-            else if (currentDoc != null) showDoc();
+            else if (currentDoc != null) showEditor();
             return;
         }
         if (req == REQ_CAMERA && pendingCapture != null && pendingCapture.exists()) {
             ImageOps.normalizeCaptured(pendingCapture);
             currentPage = pages(currentDoc).size() - 1;
-            showDoc();
+            showEditor();
         } else if ((req == REQ_GALLERY || req == REQ_FILE) && data != null) {
             List<Uri> uris = new ArrayList<>();
             if (data.getClipData() != null) {
@@ -1030,7 +1031,7 @@ public class MainActivity extends Activity {
             }
             if (pages(currentDoc).isEmpty()) { currentDoc.delete(); showTab(TAB_HOME); return; }
             currentPage = Math.max(0, pages(currentDoc).size() - 1);
-            showDoc();
+            showPreview();
         }
     }
 
@@ -1207,7 +1208,7 @@ public class MainActivity extends Activity {
         batchDone.setOnClickListener(v -> {
             closeCameraScreen();
             currentPage = Math.max(0, pages(currentDoc).size() - 1);
-            showDoc();
+            showPreview();
         });
         batchRow.addView(batchDone);
         bottom.addView(batchRow);
@@ -1349,7 +1350,7 @@ public class MainActivity extends Activity {
             showTab(TAB_HOME);
         } else if (currentDoc != null) {
             currentPage = pages(currentDoc).size() - 1;
-            showDoc();
+            showPreview();
         } else showTab(TAB_HOME);
     }
 
@@ -1504,6 +1505,7 @@ public class MainActivity extends Activity {
     void handleCaptured() {
         if (pendingCapture == null || !pendingCapture.exists()) return;
         ImageOps.normalizeCaptured(pendingCapture);
+        copyFile(pendingCapture, new File(currentDoc, "orig-" + pendingCapture.getName()));
         ImageOps.autoTrim(this, pendingCapture);
         switch (cameraMode) {
             case MODE_BATCH:
@@ -1522,14 +1524,14 @@ public class MainActivity extends Activity {
                     idCardFront = null;
                     closeCameraScreen();
                     currentPage = 0;
-                    showDoc();
+                    showPreview();
                 }
                 break;
             case MODE_SIGN:
                 ImageOps.applyFilter(pendingCapture, 2);
                 closeCameraScreen();
                 currentPage = pages(currentDoc).size() - 1;
-                showDoc();
+                showPreview();
                 toast(t("Signature cleaned to black and white", "স্বাক্ষর সাদা-কালো করে পরিষ্কার করা হয়েছে"));
                 break;
             case MODE_ERASE:
@@ -1537,21 +1539,21 @@ public class MainActivity extends Activity {
                 ImageOps.applyFilter(pendingCapture, 3);
                 closeCameraScreen();
                 currentPage = pages(currentDoc).size() - 1;
-                showDoc();
+                showPreview();
                 toast(t("Background cleaned", "পেছনের অংশ পরিষ্কার করা হয়েছে"));
                 break;
             case MODE_WORD:
                 ImageOps.applyFilter(pendingCapture, 0);
                 closeCameraScreen();
                 currentPage = pages(currentDoc).size() - 1;
-                showDoc();
+                showPreview();
                 Ocr.extractText(this, currentDoc);
                 break;
             default: // MODE_SINGLE
                 ImageOps.applyFilter(pendingCapture, 0);
                 closeCameraScreen();
                 currentPage = pages(currentDoc).size() - 1;
-                showDoc();
+                showPreview();
         }
     }
 
@@ -1620,8 +1622,16 @@ public class MainActivity extends Activity {
         }
     }
 
-    // ---------- Document view / editor ----------
-    void showDoc() {
+    Runnable afterEditAction;
+    String screenState = "home";
+    boolean compareOriginal = false;
+
+    void showPreview() { Screens.showPreview(this); }
+    void showDoc() { Screens.showDoc(this); }
+
+    // ---------- Editor ----------
+    void showEditor() {
+        screenState = "editor";
         List<File> pgs = pages(currentDoc);
         if (pgs.isEmpty()) { showTab(TAB_HOME); return; }
         currentPage = Math.max(0, Math.min(currentPage, pgs.size() - 1));
@@ -1641,7 +1651,7 @@ public class MainActivity extends Activity {
         head.setPadding(dp(10), dp(10), dp(10), dp(4));
         TextView backBtn = text("‹", 34, INK, true);
         backBtn.setPadding(dp(8), 0, dp(8), 0);
-        backBtn.setOnClickListener(v -> showTab(TAB_HOME));
+        backBtn.setOnClickListener(v -> showDoc());
         head.addView(backBtn);
         TextView title = text(currentDoc.getName() + "  ·  " + (currentPage + 1) + "/" + pgs.size(), 16, INK, true);
         title.setSingleLine(true);
@@ -1653,7 +1663,7 @@ public class MainActivity extends Activity {
         lang.setOnClickListener(v -> {
             bn = !bn;
             getSharedPreferences("settings", MODE_PRIVATE).edit().putBoolean("bn", bn).apply();
-            showDoc();
+            showEditor();
         });
         head.addView(lang);
         page.addView(head);
@@ -1680,7 +1690,7 @@ public class MainActivity extends Activity {
             th.setBackgroundColor(i == currentPage ? TEAL : Color.WHITE);
             th.setPadding(dp(2), dp(2), dp(2), dp(2));
             final int idx = i;
-            th.setOnClickListener(v -> { currentPage = idx; showDoc(); });
+            th.setOnClickListener(v -> { currentPage = idx; showEditor(); });
             thumbs.addView(th);
         }
         hs.addView(thumbs);
@@ -1693,11 +1703,11 @@ public class MainActivity extends Activity {
         Button filter = toolButton(t("Filter", "ফিল্টার"), INK);
         filter.setOnClickListener(v -> filterDialog(pgs.get(currentPage), false));
         Button autoCrop = toolButton(t("Auto crop", "অটো ক্রপ"), INK);
-        autoCrop.setOnClickListener(v -> { ImageOps.autoTrim(this, pgs.get(currentPage)); showDoc(); });
+        autoCrop.setOnClickListener(v -> { ImageOps.autoTrim(this, pgs.get(currentPage)); showEditor(); });
         Button crop = toolButton(t("Crop", "ক্রপ"), INK);
         crop.setOnClickListener(v -> manualCrop(pgs.get(currentPage)));
         Button rotate = toolButton(t("Rotate", "ঘোরান"), INK);
-        rotate.setOnClickListener(v -> { ImageOps.rotatePage(pgs.get(currentPage)); showDoc(); });
+        rotate.setOnClickListener(v -> { ImageOps.rotatePage(pgs.get(currentPage)); showEditor(); });
         tools.addView(filter); tools.addView(autoCrop); tools.addView(crop); tools.addView(rotate);
         page.addView(tools);
 
@@ -1712,7 +1722,7 @@ public class MainActivity extends Activity {
         Button filterAll = toolButton(t("Filter all", "সব ফিল্টার"), INK);
         filterAll.setOnClickListener(v -> filterDialog(pgs.get(currentPage), true));
         Button del = toolButton(t("Delete", "মুছুন"), 0xFFB02028);
-        del.setOnClickListener(v -> { pgs.get(currentPage).delete(); renumber(); showDoc(); });
+        del.setOnClickListener(v -> { pgs.get(currentPage).delete(); renumber(); showEditor(); });
         tools2.addView(moveLeft); tools2.addView(moveRight); tools2.addView(filterAll); tools2.addView(del);
         page.addView(tools2);
 
@@ -1756,7 +1766,7 @@ public class MainActivity extends Activity {
         File a = pgs.get(currentPage), b = pgs.get(target);
         File tmp = new File(currentDoc, "tmp-move.jpg");
         if (a.renameTo(tmp) && b.renameTo(a) && tmp.renameTo(b)) currentPage = target;
-        showDoc();
+        showEditor();
     }
 
     void renumber() {
@@ -1784,7 +1794,8 @@ public class MainActivity extends Activity {
             } else {
                 ImageOps.applyFilter(f, i);
             }
-            showDoc();
+            if (afterEditAction != null) { Runnable r = afterEditAction; afterEditAction = null; r.run(); }
+            else showEditor();
         }).show();
     }
 
@@ -1815,7 +1826,7 @@ public class MainActivity extends Activity {
                             ImageOps.saveBitmap(out, f);
                         }
                     }
-                    showDoc();
+                    showEditor();
                 }).setNegativeButton(t("Cancel", "বাতিল"), null).show();
     }
 
@@ -2020,7 +2031,7 @@ public class MainActivity extends Activity {
         c.drawBitmap(sig, null, dest, new Paint(Paint.FILTER_BITMAP_FLAG));
         ImageOps.saveBitmap(out, page);
         toast(t("Signature stamped", "স্বাক্ষর বসানো হয়েছে"));
-        showDoc();
+        showEditor();
     }
 
     // ---------- Annotate ----------
@@ -2065,7 +2076,7 @@ public class MainActivity extends Activity {
         save.setOnClickListener(v -> {
             ImageOps.saveBitmap(draw.renderFlattened(), page);
             toast(t("Saved", "রাখা হয়েছে"));
-            showDoc();
+            showEditor();
         });
         bar2.addView(cancel);
         bar2.addView(save);
@@ -2102,12 +2113,12 @@ public class MainActivity extends Activity {
         Button cancel = button(t("Cancel", "বাতিল"), 0xFF333333, Color.WHITE);
         cancel.setOnClickListener(v -> showDoc());
         Button auto = button(t("Auto", "অটো"), 0xFF333333, Color.WHITE);
-        auto.setOnClickListener(v -> { ImageOps.autoTrim(this, page); showDoc(); });
+        auto.setOnClickListener(v -> { ImageOps.autoTrim(this, page); Screens.returnFromEdit(this); });
         Button apply = button(t("Apply Crop", "ক্রপ করুন"), TEAL, Color.WHITE);
         apply.setOnClickListener(v -> {
             Bitmap out = crop.renderCropped();
             if (out != null) ImageOps.saveBitmap(out, page);
-            showDoc();
+            Screens.returnFromEdit(this);
         });
         bar.addView(cancel);
         bar.addView(auto);
@@ -2120,6 +2131,7 @@ public class MainActivity extends Activity {
 
     @Override public void onBackPressed() {
         if (cameraScreenVisible) exitCamera();
+        else if (currentDoc != null && !"doc".equals(screenState)) showDoc();
         else if (currentDoc != null) showTab(TAB_HOME);
         else if (currentTab != TAB_HOME) showTab(TAB_HOME);
         else super.onBackPressed();
