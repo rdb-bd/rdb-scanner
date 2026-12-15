@@ -231,6 +231,12 @@ class ImageOps {
     }
 
     static void applyFilter(File f, int mode) {
+        if (mode == 7) {          // Magic Pro: no shadow + magic color + sharpen
+            applyFilter(f, 5);
+            applyFilter(f, 4);
+            applyFilter(f, 6);
+            return;
+        }
         Bitmap src = decodeScaled(f, MainActivity.MAX_IMAGE_DIM);
         if (src == null) return;
         Bitmap out = Bitmap.createBitmap(src.getWidth(), src.getHeight(), Bitmap.Config.ARGB_8888);
