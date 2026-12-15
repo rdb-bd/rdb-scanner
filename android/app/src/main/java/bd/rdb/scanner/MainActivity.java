@@ -1660,6 +1660,7 @@ public class MainActivity extends Activity {
     boolean compareOriginal = false;
 
     void showPreview() { Screens.showPreview(this); }
+    void returnFromEditPublic() { Screens.returnFromEdit(this); }
     void showDoc() { Screens.showDoc(this); }
 
     // ---------- Editor ----------
