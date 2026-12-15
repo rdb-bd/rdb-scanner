@@ -132,7 +132,7 @@ public class MainActivity extends Activity {
         flp.gravity = Gravity.BOTTOM | Gravity.END;
         flp.setMargins(0, 0, dp(20), dp(86));
         fab.setLayoutParams(flp);
-        fab.setOnClickListener(v -> newDocumentThen(this::capture));
+        fab.setOnClickListener(v -> newDocumentThen(() -> openCamera(MODE_SINGLE)));
         frame.addView(fab);
 
         setContentView(frame);
@@ -1005,8 +1005,19 @@ public class MainActivity extends Activity {
             if (results.length > 0 && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED)
                 showCameraScreen(pendingMode);
             else {
-                toast(t("Camera permission is needed to scan", "স্ক্যান করতে ক্যামেরার অনুমতি লাগবে"));
-                capture();
+                new AlertDialog.Builder(this)
+                        .setTitle(t("Camera permission needed", "ক্যামেরার অনুমতি লাগবে"))
+                        .setMessage(t("Allow camera permission in Settings to scan documents.",
+                                "ডকুমেন্ট স্ক্যান করতে সেটিংস থেকে ক্যামেরার অনুমতি দিন।"))
+                        .setPositiveButton(t("Open Settings", "সেটিংস খুলুন"), (d, i) -> {
+                            Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                    Uri.parse("package:" + getPackageName()));
+                            startActivity(intent);
+                        })
+                        .setNegativeButton(t("Cancel", "বাতিল"), (d, i) -> {
+                            if (currentDoc != null && pages(currentDoc).isEmpty()) currentDoc.delete();
+                            showTab(TAB_HOME);
+                        }).show();
             }
         }
     }
