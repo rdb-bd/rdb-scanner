@@ -56,8 +56,8 @@ class Ocr {
         try (OutputStream out = new FileOutputStream(new File(doc, "ocr.txt"))) {
             out.write(text.getBytes("UTF-8"));
         } catch (Exception ignored) { }
-        ScrollView scroll = new ScrollView(this);
-        TextView tv = a.text(text, 16, INK, false);
+        ScrollView scroll = new ScrollView(a);
+        TextView tv = a.text(text, 16, MainActivity.INK, false);
         tv.setPadding(a.dp(20), a.dp(16), a.dp(20), a.dp(16));
         tv.setTextIsSelectable(true);
         scroll.addView(tv);
@@ -72,7 +72,7 @@ class Ocr {
                     Intent intent = new Intent(Intent.ACTION_SEND);
                     intent.setType("text/plain");
                     intent.putExtra(Intent.EXTRA_TEXT, text);
-                    a.startActivity(Intent.createChooser(intent, t("Share Text", "লেখা শেয়ার")));
+                    a.startActivity(Intent.createChooser(intent, a.t("Share Text", "লেখা শেয়ার")));
                 }).show();
     }
 
@@ -106,7 +106,7 @@ class Ocr {
             intent.setType("application/vnd.openxmlformats-officedocument.wordprocessingml.document");
             intent.putExtra(Intent.EXTRA_STREAM, FileProvider.uriFor(out));
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            a.startActivity(Intent.createChooser(intent, t("Share Word", "Word শেয়ার")));
+            a.startActivity(Intent.createChooser(intent, a.t("Share Word", "Word শেয়ার")));
         } catch (Exception e) {
             a.toast(a.t("Could not create Word file", "Word ফাইল তৈরি করা যায়নি"));
         }
