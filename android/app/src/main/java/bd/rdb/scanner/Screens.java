@@ -146,7 +146,7 @@ final class Screens {
         a.content.addView(page);
     }
 
-    static LinearLayout previewAction(a, MainActivity a, int icon, String label, View.OnClickListener listener) {
+    static LinearLayout previewAction(MainActivity a, int icon, String label, View.OnClickListener listener) {
         LinearLayout item = new LinearLayout(a);
         item.setOrientation(LinearLayout.VERTICAL);
         item.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -303,7 +303,7 @@ final class Screens {
         a.content.addView(page);
     }
 
-    static LinearLayout docAction(a, MainActivity a, int icon, String label, View.OnClickListener listener) {
+    static LinearLayout docAction(MainActivity a, int icon, String label, View.OnClickListener listener) {
         LinearLayout item = new LinearLayout(a);
         item.setOrientation(LinearLayout.VERTICAL);
         item.setGravity(Gravity.CENTER_HORIZONTAL);
