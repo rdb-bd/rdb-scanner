@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -13,13 +14,16 @@ import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.pdf.PdfDocument;
+import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.provider.OpenableColumns;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -49,12 +53,17 @@ import java.util.Locale;
  * RDB Scanner — free document scanner by RDB.BD.
  * Scan with camera or import photos, enhance, arrange pages, save/share PDF.
  * Everything stays on the device. No ads, no account, no tracking.
+ *
+ * v1.1: photo orientation fixed automatically, language choice remembered,
+ * page reordering, auto crop of white margins, filter for all pages,
+ * document search, share pages as images.
  */
 public class MainActivity extends Activity {
     static final int REQ_CAMERA = 1, REQ_GALLERY = 2;
     static final int GREEN = 0xFF0B5D3B, PAPER = 0xFFFAF8F3, INK = 0xFF141613, MUTED = 0xFF6B6F66, GOLD = 0xFFA9822F;
+    static final int MAX_IMAGE_DIM = 3000;
 
-    boolean bn = false;               // English default, Bangla selectable
+    boolean bn = false;               // English default, Bangla selectable (remembered)
     File docsDir;
     File currentDoc;                  // open document folder, or null = home
     int currentPage = 0;
@@ -65,6 +74,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        bn = getSharedPreferences("settings", MODE_PRIVATE).getBoolean("bn", false);
         docsDir = new File(getFilesDir(), "docs");
         if (!docsDir.exists()) docsDir.mkdirs();
         root = new LinearLayout(this);
@@ -105,7 +115,11 @@ public class MainActivity extends Activity {
         mark.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         h.addView(mark);
         Button lang = button(bn ? "English" : "বাংলা", 0xFFFFFFFF, INK);
-        lang.setOnClickListener(v -> { bn = !bn; if (currentDoc == null) showHome(); else showDoc(); });
+        lang.setOnClickListener(v -> {
+            bn = !bn;
+            getSharedPreferences("settings", MODE_PRIVATE).edit().putBoolean("bn", bn).apply();
+            if (currentDoc == null) showHome(); else showDoc();
+        });
         h.addView(lang);
         Button donate = button("Donation", GREEN, Color.WHITE);
         donate.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW,
@@ -140,20 +154,56 @@ public class MainActivity extends Activity {
         sub.setPadding(dp(16), 0, dp(16), dp(8));
         root.addView(sub);
 
+        EditText search = new EditText(this);
+        search.setHint(t("Search documents", "ডকুমেন্ট খুঁজুন"));
+        search.setSingleLine(true);
+        search.setTextSize(15);
+        search.setBackgroundColor(Color.WHITE);
+        search.setPadding(dp(14), dp(10), dp(14), dp(10));
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        sp.setMargins(dp(12), 0, dp(12), dp(6));
+        search.setLayoutParams(sp);
+        root.addView(search);
+
         ScrollView scroll = new ScrollView(this);
         scroll.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
         LinearLayout list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setPadding(dp(12), dp(4), dp(12), dp(12));
+        fillDocList(list, "");
+        search.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+                fillDocList(list, s.toString());
+            }
+            public void afterTextChanged(Editable s) { }
+        });
+        scroll.addView(list);
+        root.addView(scroll);
+
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER);
+        bar.setPadding(dp(8), dp(8), dp(8), dp(16));
+        Button scan = button(t("Scan", "স্ক্যান করুন"), GREEN, Color.WHITE);
+        scan.setTextSize(18);
+        scan.setOnClickListener(v -> newDocumentThen(this::capture));
+        Button imp = button(t("Import photos", "ছবি আনুন"), 0xFFFFFFFF, INK);
+        imp.setOnClickListener(v -> newDocumentThen(this::pickGallery));
+        bar.addView(scan); bar.addView(imp);
+        root.addView(bar);
+    }
+
+    void fillDocList(LinearLayout list, String query) {
+        list.removeAllViews();
+        String q = query.trim().toLowerCase(Locale.ENGLISH);
         List<File> docs = documents();
-        if (docs.isEmpty()) {
-            TextView empty = text(t("No documents yet. Tap Scan to create your first one.",
-                    "এখনো কোনো ডকুমেন্ট নেই। স্ক্যান বাটনে চাপ দিয়ে প্রথমটি বানান।"), 16, MUTED, false);
-            empty.setPadding(dp(8), dp(30), dp(8), dp(8));
-            list.addView(empty);
-        }
+        int shown = 0;
         for (File doc : docs) {
+            if (!q.isEmpty() && !doc.getName().toLowerCase(Locale.ENGLISH).contains(q)) continue;
+            shown++;
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
@@ -184,29 +234,26 @@ public class MainActivity extends Activity {
             row.setOnLongClickListener(v -> { docOptions(doc); return true; });
             list.addView(row);
         }
-        scroll.addView(list);
-        root.addView(scroll);
-
-        LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setGravity(Gravity.CENTER);
-        bar.setPadding(dp(8), dp(8), dp(8), dp(16));
-        Button scan = button(t("Scan", "স্ক্যান করুন"), GREEN, Color.WHITE);
-        scan.setTextSize(18);
-        scan.setOnClickListener(v -> newDocumentThen(this::capture));
-        Button imp = button(t("Import photos", "ছবি আনুন"), 0xFFFFFFFF, INK);
-        imp.setOnClickListener(v -> newDocumentThen(this::pickGallery));
-        bar.addView(scan); bar.addView(imp);
-        root.addView(bar);
+        if (shown == 0) {
+            TextView empty = text(docs.isEmpty()
+                    ? t("No documents yet. Tap Scan to create your first one.",
+                        "এখনো কোনো ডকুমেন্ট নেই। স্ক্যান বাটনে চাপ দিয়ে প্রথমটি বানান।")
+                    : t("No document matches your search.", "খোঁজার সাথে মিলে এমন ডকুমেন্ট নেই।"),
+                    16, MUTED, false);
+            empty.setPadding(dp(8), dp(30), dp(8), dp(8));
+            list.addView(empty);
+        }
     }
 
     void docOptions(File doc) {
         String[] items = {t("Rename", "নাম বদলান"), t("Share PDF", "PDF শেয়ার করুন"),
+                t("Share images", "ছবি শেয়ার করুন"),
                 t("Save PDF to Downloads", "Downloads-এ PDF রাখুন"), t("Delete", "মুছে ফেলুন")};
         new AlertDialog.Builder(this).setTitle(doc.getName()).setItems(items, (d, i) -> {
             if (i == 0) renameDoc(doc);
             else if (i == 1) sharePdf(doc);
-            else if (i == 2) savePdfToDownloads(doc);
+            else if (i == 2) shareImages(doc);
+            else if (i == 3) savePdfToDownloads(doc);
             else confirmDelete(doc);
         }).show();
     }
@@ -278,6 +325,7 @@ public class MainActivity extends Activity {
             return;
         }
         if (req == REQ_CAMERA && pendingCapture != null && pendingCapture.exists()) {
+            normalizeCaptured(pendingCapture);
             currentPage = pages(currentDoc).size() - 1;
             showDoc();
         } else if (req == REQ_GALLERY && data != null) {
@@ -292,12 +340,55 @@ public class MainActivity extends Activity {
         }
     }
 
-    void copyImage(Uri u, File dest) {
-        try (InputStream in = getContentResolver().openInputStream(u);
-             OutputStream out = new FileOutputStream(dest)) {
-            Bitmap bmp = BitmapFactory.decodeStream(in);
-            if (bmp != null) bmp.compress(Bitmap.CompressFormat.JPEG, 92, out);
+    // Fix camera/gallery photo direction (EXIF) and cap size so pages
+    // never appear sideways and editing never runs out of memory.
+    void normalizeCaptured(File f) {
+        try {
+            int orientation = new ExifInterface(f.getAbsolutePath())
+                    .getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+            Bitmap bmp = decodeScaled(f, MAX_IMAGE_DIM);
+            if (bmp == null) return;
+            saveBitmap(applyOrientation(bmp, orientation), f);
         } catch (Exception ignored) { }
+    }
+
+    void copyImage(Uri u, File dest) {
+        try {
+            int orientation = ExifInterface.ORIENTATION_NORMAL;
+            try (InputStream in = getContentResolver().openInputStream(u)) {
+                if (in != null) orientation = new ExifInterface(in)
+                        .getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+            } catch (Exception ignored) { }
+            Bitmap bmp;
+            try (InputStream in = getContentResolver().openInputStream(u)) {
+                bmp = BitmapFactory.decodeStream(in);
+            }
+            if (bmp == null) return;
+            bmp = capSize(bmp, MAX_IMAGE_DIM);
+            bmp = applyOrientation(bmp, orientation);
+            saveBitmap(bmp, dest);
+        } catch (Exception ignored) { }
+    }
+
+    Bitmap capSize(Bitmap bmp, int maxDim) {
+        int w = bmp.getWidth(), h = bmp.getHeight();
+        int m = Math.max(w, h);
+        if (m <= maxDim) return bmp;
+        float s = (float) maxDim / m;
+        return Bitmap.createScaledBitmap(bmp, Math.round(w * s), Math.round(h * s), true);
+    }
+
+    Bitmap applyOrientation(Bitmap bmp, int orientation) {
+        Matrix m = new Matrix();
+        switch (orientation) {
+            case ExifInterface.ORIENTATION_ROTATE_90: m.postRotate(90); break;
+            case ExifInterface.ORIENTATION_ROTATE_180: m.postRotate(180); break;
+            case ExifInterface.ORIENTATION_ROTATE_270: m.postRotate(270); break;
+            case ExifInterface.ORIENTATION_FLIP_HORIZONTAL: m.postScale(-1, 1); break;
+            case ExifInterface.ORIENTATION_FLIP_VERTICAL: m.postScale(1, -1); break;
+            default: return bmp;
+        }
+        return Bitmap.createBitmap(bmp, 0, 0, bmp.getWidth(), bmp.getHeight(), m, true);
     }
 
     // ---------- Document view / editor ----------
@@ -341,20 +432,35 @@ public class MainActivity extends Activity {
         hs.addView(thumbs);
         root.addView(hs);
 
-        // edit tools
+        // edit tools, row 1
         LinearLayout tools = new LinearLayout(this);
         tools.setOrientation(LinearLayout.HORIZONTAL);
         tools.setGravity(Gravity.CENTER);
         Button filter = button(t("Filter", "ফিল্টার"), 0xFFFFFFFF, INK);
-        filter.setOnClickListener(v -> filterDialog(pgs.get(currentPage)));
+        filter.setOnClickListener(v -> filterDialog(pgs.get(currentPage), false));
+        Button autoCrop = button(t("Auto crop", "অটো ক্রপ"), 0xFFFFFFFF, INK);
+        autoCrop.setOnClickListener(v -> { autoTrim(pgs.get(currentPage)); showDoc(); });
         Button crop = button(t("Crop", "ক্রপ"), 0xFFFFFFFF, INK);
         crop.setOnClickListener(v -> cropDialog(pgs.get(currentPage)));
         Button rotate = button(t("Rotate", "ঘোরান"), 0xFFFFFFFF, INK);
         rotate.setOnClickListener(v -> { rotatePage(pgs.get(currentPage)); showDoc(); });
+        tools.addView(filter); tools.addView(autoCrop); tools.addView(crop); tools.addView(rotate);
+        root.addView(tools);
+
+        // edit tools, row 2
+        LinearLayout tools2 = new LinearLayout(this);
+        tools2.setOrientation(LinearLayout.HORIZONTAL);
+        tools2.setGravity(Gravity.CENTER);
+        Button moveLeft = button(t("Move left", "বামে সরান"), 0xFFFFFFFF, INK);
+        moveLeft.setOnClickListener(v -> movePage(-1));
+        Button moveRight = button(t("Move right", "ডানে সরান"), 0xFFFFFFFF, INK);
+        moveRight.setOnClickListener(v -> movePage(1));
+        Button filterAll = button(t("Filter all", "সব পৃষ্ঠায় ফিল্টার"), 0xFFFFFFFF, INK);
+        filterAll.setOnClickListener(v -> filterDialog(pgs.get(currentPage), true));
         Button del = button(t("Delete page", "পৃষ্ঠা মুছুন"), 0xFFFFFFFF, 0xFFB02028);
         del.setOnClickListener(v -> { pgs.get(currentPage).delete(); renumber(); showDoc(); });
-        tools.addView(filter); tools.addView(crop); tools.addView(rotate); tools.addView(del);
-        root.addView(tools);
+        tools2.addView(moveLeft); tools2.addView(moveRight); tools2.addView(filterAll); tools2.addView(del);
+        root.addView(tools2);
 
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
@@ -372,6 +478,16 @@ public class MainActivity extends Activity {
         share.setOnClickListener(v -> sharePdf(currentDoc));
         bar.addView(back); bar.addView(add); bar.addView(pdf); bar.addView(share);
         root.addView(bar);
+    }
+
+    void movePage(int dir) {
+        List<File> pgs = pages(currentDoc);
+        int target = currentPage + dir;
+        if (target < 0 || target >= pgs.size()) return;
+        File a = pgs.get(currentPage), b = pgs.get(target);
+        File tmp = new File(currentDoc, "tmp-move.jpg");
+        if (a.renameTo(tmp) && b.renameTo(a) && tmp.renameTo(b)) currentPage = target;
+        showDoc();
     }
 
     void renumber() {
@@ -404,24 +520,70 @@ public class MainActivity extends Activity {
     }
 
     void rotatePage(File f) {
-        Bitmap bmp = BitmapFactory.decodeFile(f.getAbsolutePath());
+        Bitmap bmp = decodeScaled(f, MAX_IMAGE_DIM);
         if (bmp == null) return;
         Matrix m = new Matrix(); m.postRotate(90);
         Bitmap out = Bitmap.createBitmap(bmp, 0, 0, bmp.getWidth(), bmp.getHeight(), m, true);
         saveBitmap(out, f);
     }
 
-    void filterDialog(File f) {
+    // Trim empty white margins around the document automatically.
+    void autoTrim(File f) {
+        Bitmap small = decodeScaled(f, 800);
+        if (small == null) return;
+        int w = small.getWidth(), h = small.getHeight();
+        int left = w, right = -1, top = h, bottom = -1;
+        int[] row = new int[w];
+        for (int y = 0; y < h; y++) {
+            small.getPixels(row, 0, w, 0, y, w, 1);
+            for (int x = 0; x < w; x++) {
+                int p = row[x];
+                int lum = (Color.red(p) * 299 + Color.green(p) * 587 + Color.blue(p) * 114) / 1000;
+                if (lum < 205) {
+                    if (x < left) left = x;
+                    if (x > right) right = x;
+                    if (y < top) top = y;
+                    if (y > bottom) bottom = y;
+                }
+            }
+        }
+        if (right < 0) { toast(t("Nothing to crop", "ক্রপ করার কিছু নেই")); return; }
+        int padX = Math.max(2, w / 100), padY = Math.max(2, h / 100);
+        left = Math.max(0, left - padX); top = Math.max(0, top - padY);
+        right = Math.min(w - 1, right + padX); bottom = Math.min(h - 1, bottom + padY);
+        if (left == 0 && top == 0 && right == w - 1 && bottom == h - 1) {
+            toast(t("No margins found", "মার্জিন পাওয়া যায়নি"));
+            return;
+        }
+        Bitmap full = decodeScaled(f, MAX_IMAGE_DIM);
+        if (full == null) return;
+        float sx = (float) full.getWidth() / w, sy = (float) full.getHeight() / h;
+        int fx = (int) (left * sx), fy = (int) (top * sy);
+        int fw = Math.min(full.getWidth() - fx, (int) ((right - left + 1) * sx));
+        int fh = Math.min(full.getHeight() - fy, (int) ((bottom - top + 1) * sy));
+        if (fw <= 0 || fh <= 0) return;
+        saveBitmap(Bitmap.createBitmap(full, fx, fy, fw, fh), f);
+        toast(t("Margins cropped", "মার্জিন কাটা হয়েছে"));
+    }
+
+    void filterDialog(File f, boolean allPages) {
         String[] items = {t("Enhance (document)", "এনহ্যান্স (ডকুমেন্ট)"),
                 t("Grayscale", "সাদা-কালো ধূসর"), t("Black & white", "সাদা-কালো"),
                 t("Brighten", "উজ্জ্বল করুন")};
-        new AlertDialog.Builder(this).setTitle(t("Filter", "ফিল্টার")).setItems(items, (d, i) -> {
-            applyFilter(f, i); showDoc();
+        String title = allPages ? t("Filter all pages", "সব পৃষ্ঠায় ফিল্টার") : t("Filter", "ফিল্টার");
+        new AlertDialog.Builder(this).setTitle(title).setItems(items, (d, i) -> {
+            if (allPages) {
+                for (File page : pages(currentDoc)) applyFilter(page, i);
+                toast(t("Filter applied to all pages", "সব পৃষ্ঠায় ফিল্টার দেওয়া হয়েছে"));
+            } else {
+                applyFilter(f, i);
+            }
+            showDoc();
         }).show();
     }
 
     void applyFilter(File f, int mode) {
-        Bitmap src = BitmapFactory.decodeFile(f.getAbsolutePath());
+        Bitmap src = decodeScaled(f, MAX_IMAGE_DIM);
         if (src == null) return;
         Bitmap out = Bitmap.createBitmap(src.getWidth(), src.getHeight(), Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
@@ -474,7 +636,7 @@ public class MainActivity extends Activity {
                 .setPositiveButton("OK", (d, i) -> {
                     int pct = seek.getProgress();
                     if (pct > 0) {
-                        Bitmap src = BitmapFactory.decodeFile(f.getAbsolutePath());
+                        Bitmap src = decodeScaled(f, MAX_IMAGE_DIM);
                         if (src != null) {
                             int mx = src.getWidth() * pct / 100, my = src.getHeight() * pct / 100;
                             Bitmap out = Bitmap.createBitmap(src, mx, my,
@@ -547,6 +709,17 @@ public class MainActivity extends Activity {
         i.putExtra(Intent.EXTRA_STREAM, FileProvider.uriFor(pdf));
         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         startActivity(Intent.createChooser(i, t("Share PDF", "PDF শেয়ার করুন")));
+    }
+
+    void shareImages(File doc) {
+        ArrayList<Uri> uris = new ArrayList<>();
+        for (File f : pages(doc)) uris.add(FileProvider.uriFor(f));
+        if (uris.isEmpty()) return;
+        Intent i = new Intent(Intent.ACTION_SEND_MULTIPLE);
+        i.setType("image/jpeg");
+        i.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        startActivity(Intent.createChooser(i, t("Share images", "ছবি শেয়ার করুন")));
     }
 
     void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
