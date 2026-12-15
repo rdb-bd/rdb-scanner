@@ -17,7 +17,9 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.graphics.pdf.PdfDocument;
 import android.graphics.pdf.PdfRenderer;
 import android.media.ExifInterface;
@@ -135,6 +137,7 @@ public class MainActivity extends Activity {
         fab.setImageBitmap(iconBitmap(ICON_CAMERA, Color.WHITE, 120));
         fab.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         fab.setPadding(dp(16), dp(16), dp(16), dp(16));
+        fab.setElevation(dp(8));
         FrameLayout.LayoutParams flp = new FrameLayout.LayoutParams(dp(72), dp(72));
         flp.gravity = Gravity.BOTTOM | Gravity.END;
         flp.setMargins(0, 0, dp(20), dp(86));
@@ -163,7 +166,9 @@ public class MainActivity extends Activity {
         bgd.setColor(bg);
         bgd.setCornerRadius(dp(24));
         if (bg == 0xFFFFFFFF) bgd.setStroke(1, LINE);
-        b.setBackground(bgd);
+        int ripple = (bg == 0xFFFFFFFF) ? 0x22000000 : 0x33FFFFFF;
+        b.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), bgd, null));
+        b.setElevation(dp(2));
         b.setStateListAnimator(null);
         b.setMinWidth(0);
         b.setMinimumWidth(0);
@@ -192,6 +197,14 @@ public class MainActivity extends Activity {
         GradientDrawable d = new GradientDrawable();
         d.setColor(color);
         d.setCornerRadius(dp(radiusDp));
+        return d;
+    }
+
+    GradientDrawable cardBg() {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(Color.WHITE);
+        d.setCornerRadius(dp(16));
+        d.setStroke(1, 0xFFE9E7E1);
         return d;
     }
 
@@ -335,6 +348,7 @@ public class MainActivity extends Activity {
 
     // ---------- Navigation ----------
     void showTab(int tab) {
+        screenState = "home";
         currentTab = tab;
         currentDoc = null;
         bottomNav.setVisibility(View.VISIBLE);
@@ -364,6 +378,12 @@ public class MainActivity extends Activity {
             item.setLayoutParams(new LinearLayout.LayoutParams(0,
                     LinearLayout.LayoutParams.WRAP_CONTENT, 1));
             int color = (i == currentTab) ? TEAL : MUTED;
+            if (i == currentTab) {
+                GradientDrawable pill = new GradientDrawable();
+                pill.setColor(0xFFE3F4F1);
+                pill.setCornerRadius(dp(20));
+                item.setBackground(pill);
+            }
             ImageView iv = new ImageView(this);
             iv.setImageBitmap(iconBitmap(icons[i], color, 96));
             iv.setLayoutParams(new LinearLayout.LayoutParams(dp(26), dp(26)));
@@ -388,7 +408,7 @@ public class MainActivity extends Activity {
     }
 
     List<File> pages(File doc) {
-        File[] f = doc.listFiles((d, n) -> n.endsWith(".jpg"));
+        File[] f = doc.listFiles((d, n) -> n.startsWith("page-") && n.endsWith(".jpg"));
         List<File> list = new ArrayList<>();
         if (f != null) list.addAll(Arrays.asList(f));
         list.sort(Comparator.comparing(File::getName));
@@ -404,6 +424,7 @@ public class MainActivity extends Activity {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(14), dp(16), dp(90));
+        page.setBackgroundColor(0xFFF6F6F4);
 
         // search row + language + donation
         LinearLayout topRow = new LinearLayout(this);
@@ -413,7 +434,12 @@ public class MainActivity extends Activity {
         search.setHint(t("Search", "খুঁজুন"));
         search.setSingleLine(true);
         search.setTextSize(16);
-        search.setBackground(rounded(0xFFF3F2EE, 10));
+        GradientDrawable searchBg = new GradientDrawable();
+        searchBg.setColor(Color.WHITE);
+        searchBg.setCornerRadius(dp(24));
+        searchBg.setStroke(1, 0xFFE9E7E1);
+        search.setBackground(searchBg);
+        search.setElevation(dp(2));
         search.setPadding(dp(16), dp(12), dp(16), dp(12));
         search.setLayoutParams(new LinearLayout.LayoutParams(0,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1));
@@ -492,14 +518,14 @@ public class MainActivity extends Activity {
                 ImageView iv = new ImageView(this);
                 GradientDrawable bg = new GradientDrawable();
                 bg.setShape(GradientDrawable.OVAL);
-                bg.setColor(Color.WHITE);
-                bg.setStroke(1, LINE);
+                int tileColor = (Integer) tiles[idx][2];
+                bg.setColor((tileColor & 0x00FFFFFF) | 0x1A000000);
                 iv.setBackground(bg);
                 iv.setImageBitmap(iconBitmap((Integer) tiles[idx][0], (Integer) tiles[idx][2], 128));
                 iv.setPadding(dp(14), dp(14), dp(14), dp(14));
                 iv.setLayoutParams(new LinearLayout.LayoutParams(dp(64), dp(64)));
                 tile.addView(iv);
-                TextView label = text((String) tiles[idx][1], 14, INK, false);
+                TextView label = text((String) tiles[idx][1], 13, INK, true);
                 label.setGravity(Gravity.CENTER);
                 label.setPadding(0, dp(6), 0, 0);
                 tile.addView(label);
@@ -545,11 +571,6 @@ public class MainActivity extends Activity {
                     && !ocrTextContains(doc, q)) continue;
             shown++;
             list.addView(docRow(doc));
-            View line = new View(this);
-            line.setBackgroundColor(LINE);
-            line.setLayoutParams(new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, 1));
-            list.addView(line);
         }
         if (shown == 0) {
             TextView empty = text(docs.isEmpty()
@@ -581,11 +602,17 @@ public class MainActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(2), dp(12), dp(2), dp(12));
+        row.setPadding(dp(14), dp(14), dp(10), dp(14));
+        row.setBackground(cardBg());
+        row.setElevation(dp(2));
+        LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        rowLp.setMargins(0, dp(5), 0, dp(5));
+        row.setLayoutParams(rowLp);
         List<File> pgs = pages(doc);
         ImageView thumb = new ImageView(this);
         if (!pgs.isEmpty()) thumb.setImageBitmap(ImageOps.decodeScaled(pgs.get(0), 160));
-        thumb.setBackground(rounded(0xFFF3F2EE, 6));
+        thumb.setBackground(rounded(0xFFF3F2EE, 10));
         thumb.setLayoutParams(new LinearLayout.LayoutParams(dp(56), dp(72)));
         thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
         row.addView(thumb);
@@ -594,7 +621,7 @@ public class MainActivity extends Activity {
         info.setPadding(dp(14), 0, dp(8), 0);
         info.setLayoutParams(new LinearLayout.LayoutParams(0,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        TextView name = text(doc.getName(), 17, INK, false);
+        TextView name = text(doc.getName(), 17, INK, true);
         name.setSingleLine(true);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         info.addView(name);
@@ -712,7 +739,12 @@ public class MainActivity extends Activity {
         search.setHint(t("Search documents", "ডকুমেন্ট খুঁজুন"));
         search.setSingleLine(true);
         search.setTextSize(16);
-        search.setBackground(rounded(0xFFF3F2EE, 10));
+        GradientDrawable searchBg = new GradientDrawable();
+        searchBg.setColor(Color.WHITE);
+        searchBg.setCornerRadius(dp(24));
+        searchBg.setStroke(1, 0xFFE9E7E1);
+        search.setBackground(searchBg);
+        search.setElevation(dp(2));
         search.setPadding(dp(16), dp(12), dp(16), dp(12));
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -744,6 +776,7 @@ public class MainActivity extends Activity {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(14), dp(16), dp(90));
+        page.setBackgroundColor(0xFFF6F6F4);
         page.addView(text(t("Tools", "টুলস"), 24, INK, true));
         page.addView(toolGrid());
         String[][] rows = {
@@ -792,9 +825,10 @@ public class MainActivity extends Activity {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(14), dp(16), dp(90));
+        page.setBackgroundColor(0xFFF6F6F4);
         page.addView(text("RDB Scanner", 26, INK, true));
-        page.addView(text(t("Version 2.0 — free forever, no ads, no watermark.",
-                "ভার্সন 2.0 — চিরদিন ফ্রি, বিজ্ঞাপন ছাড়া, ওয়াটারমার্ক ছাড়া।"), 15, MUTED, false));
+        page.addView(text(t("Version 2.1 — free forever, no ads, no watermark.",
+                "ভার্সন 2.1 — চিরদিন ফ্রি, বিজ্ঞাপন ছাড়া, ওয়াটারমার্ক ছাড়া।"), 15, MUTED, false));
         TextView about = text(t("Built by RDB.BD, a non-political, non-profit humanitarian platform in Bangladesh. Everything you scan stays on your phone.",
                 "বাংলাদেশের অরাজনৈতিক, অলাভজনক মানবিক প্ল্যাটফর্ম RDB.BD-এর তৈরি। আপনার স্ক্যান করা সবকিছু আপনার ফোনেই থাকে।"), 15, INK, false);
         about.setPadding(0, dp(16), 0, dp(16));
@@ -948,7 +982,7 @@ public class MainActivity extends Activity {
         tmp.renameTo(new File(currentDoc,
                 String.format(Locale.ENGLISH, "page-%03d.jpg", currentPage + 2)));
         currentPage++;
-        showDoc();
+        showEditor();
     }
 
     // ---------- Create / capture / import ----------
@@ -1006,13 +1040,13 @@ public class MainActivity extends Activity {
         super.onActivityResult(req, res, data);
         if (res != RESULT_OK) {
             if (currentDoc != null && pages(currentDoc).isEmpty()) { currentDoc.delete(); showTab(TAB_HOME); }
-            else if (currentDoc != null) showDoc();
+            else if (currentDoc != null) showEditor();
             return;
         }
         if (req == REQ_CAMERA && pendingCapture != null && pendingCapture.exists()) {
             ImageOps.normalizeCaptured(pendingCapture);
             currentPage = pages(currentDoc).size() - 1;
-            showDoc();
+            showEditor();
         } else if ((req == REQ_GALLERY || req == REQ_FILE) && data != null) {
             List<Uri> uris = new ArrayList<>();
             if (data.getClipData() != null) {
@@ -1030,7 +1064,7 @@ public class MainActivity extends Activity {
             }
             if (pages(currentDoc).isEmpty()) { currentDoc.delete(); showTab(TAB_HOME); return; }
             currentPage = Math.max(0, pages(currentDoc).size() - 1);
-            showDoc();
+            showPreview();
         }
     }
 
@@ -1207,7 +1241,7 @@ public class MainActivity extends Activity {
         batchDone.setOnClickListener(v -> {
             closeCameraScreen();
             currentPage = Math.max(0, pages(currentDoc).size() - 1);
-            showDoc();
+            showPreview();
         });
         batchRow.addView(batchDone);
         bottom.addView(batchRow);
@@ -1349,7 +1383,7 @@ public class MainActivity extends Activity {
             showTab(TAB_HOME);
         } else if (currentDoc != null) {
             currentPage = pages(currentDoc).size() - 1;
-            showDoc();
+            showPreview();
         } else showTab(TAB_HOME);
     }
 
@@ -1504,6 +1538,7 @@ public class MainActivity extends Activity {
     void handleCaptured() {
         if (pendingCapture == null || !pendingCapture.exists()) return;
         ImageOps.normalizeCaptured(pendingCapture);
+        copyFile(pendingCapture, new File(currentDoc, "orig-" + pendingCapture.getName()));
         ImageOps.autoTrim(this, pendingCapture);
         switch (cameraMode) {
             case MODE_BATCH:
@@ -1522,14 +1557,14 @@ public class MainActivity extends Activity {
                     idCardFront = null;
                     closeCameraScreen();
                     currentPage = 0;
-                    showDoc();
+                    showPreview();
                 }
                 break;
             case MODE_SIGN:
                 ImageOps.applyFilter(pendingCapture, 2);
                 closeCameraScreen();
                 currentPage = pages(currentDoc).size() - 1;
-                showDoc();
+                showPreview();
                 toast(t("Signature cleaned to black and white", "স্বাক্ষর সাদা-কালো করে পরিষ্কার করা হয়েছে"));
                 break;
             case MODE_ERASE:
@@ -1537,21 +1572,21 @@ public class MainActivity extends Activity {
                 ImageOps.applyFilter(pendingCapture, 3);
                 closeCameraScreen();
                 currentPage = pages(currentDoc).size() - 1;
-                showDoc();
+                showPreview();
                 toast(t("Background cleaned", "পেছনের অংশ পরিষ্কার করা হয়েছে"));
                 break;
             case MODE_WORD:
                 ImageOps.applyFilter(pendingCapture, 0);
                 closeCameraScreen();
                 currentPage = pages(currentDoc).size() - 1;
-                showDoc();
+                showPreview();
                 Ocr.extractText(this, currentDoc);
                 break;
             default: // MODE_SINGLE
                 ImageOps.applyFilter(pendingCapture, 0);
                 closeCameraScreen();
                 currentPage = pages(currentDoc).size() - 1;
-                showDoc();
+                showPreview();
         }
     }
 
@@ -1620,8 +1655,17 @@ public class MainActivity extends Activity {
         }
     }
 
-    // ---------- Document view / editor ----------
-    void showDoc() {
+    Runnable afterEditAction;
+    String screenState = "home";
+    boolean compareOriginal = false;
+
+    void showPreview() { Screens.showPreview(this); }
+    void returnFromEditPublic() { Screens.returnFromEdit(this); }
+    void showDoc() { Screens.showDoc(this); }
+
+    // ---------- Editor ----------
+    void showEditor() {
+        screenState = "editor";
         List<File> pgs = pages(currentDoc);
         if (pgs.isEmpty()) { showTab(TAB_HOME); return; }
         currentPage = Math.max(0, Math.min(currentPage, pgs.size() - 1));
@@ -1641,7 +1685,7 @@ public class MainActivity extends Activity {
         head.setPadding(dp(10), dp(10), dp(10), dp(4));
         TextView backBtn = text("‹", 34, INK, true);
         backBtn.setPadding(dp(8), 0, dp(8), 0);
-        backBtn.setOnClickListener(v -> showTab(TAB_HOME));
+        backBtn.setOnClickListener(v -> showDoc());
         head.addView(backBtn);
         TextView title = text(currentDoc.getName() + "  ·  " + (currentPage + 1) + "/" + pgs.size(), 16, INK, true);
         title.setSingleLine(true);
@@ -1653,7 +1697,7 @@ public class MainActivity extends Activity {
         lang.setOnClickListener(v -> {
             bn = !bn;
             getSharedPreferences("settings", MODE_PRIVATE).edit().putBoolean("bn", bn).apply();
-            showDoc();
+            showEditor();
         });
         head.addView(lang);
         page.addView(head);
@@ -1680,7 +1724,7 @@ public class MainActivity extends Activity {
             th.setBackgroundColor(i == currentPage ? TEAL : Color.WHITE);
             th.setPadding(dp(2), dp(2), dp(2), dp(2));
             final int idx = i;
-            th.setOnClickListener(v -> { currentPage = idx; showDoc(); });
+            th.setOnClickListener(v -> { currentPage = idx; showEditor(); });
             thumbs.addView(th);
         }
         hs.addView(thumbs);
@@ -1693,11 +1737,11 @@ public class MainActivity extends Activity {
         Button filter = toolButton(t("Filter", "ফিল্টার"), INK);
         filter.setOnClickListener(v -> filterDialog(pgs.get(currentPage), false));
         Button autoCrop = toolButton(t("Auto crop", "অটো ক্রপ"), INK);
-        autoCrop.setOnClickListener(v -> { ImageOps.autoTrim(this, pgs.get(currentPage)); showDoc(); });
+        autoCrop.setOnClickListener(v -> { ImageOps.autoTrim(this, pgs.get(currentPage)); showEditor(); });
         Button crop = toolButton(t("Crop", "ক্রপ"), INK);
         crop.setOnClickListener(v -> manualCrop(pgs.get(currentPage)));
         Button rotate = toolButton(t("Rotate", "ঘোরান"), INK);
-        rotate.setOnClickListener(v -> { ImageOps.rotatePage(pgs.get(currentPage)); showDoc(); });
+        rotate.setOnClickListener(v -> { ImageOps.rotatePage(pgs.get(currentPage)); showEditor(); });
         tools.addView(filter); tools.addView(autoCrop); tools.addView(crop); tools.addView(rotate);
         page.addView(tools);
 
@@ -1712,7 +1756,7 @@ public class MainActivity extends Activity {
         Button filterAll = toolButton(t("Filter all", "সব ফিল্টার"), INK);
         filterAll.setOnClickListener(v -> filterDialog(pgs.get(currentPage), true));
         Button del = toolButton(t("Delete", "মুছুন"), 0xFFB02028);
-        del.setOnClickListener(v -> { pgs.get(currentPage).delete(); renumber(); showDoc(); });
+        del.setOnClickListener(v -> { pgs.get(currentPage).delete(); renumber(); showEditor(); });
         tools2.addView(moveLeft); tools2.addView(moveRight); tools2.addView(filterAll); tools2.addView(del);
         page.addView(tools2);
 
@@ -1756,7 +1800,7 @@ public class MainActivity extends Activity {
         File a = pgs.get(currentPage), b = pgs.get(target);
         File tmp = new File(currentDoc, "tmp-move.jpg");
         if (a.renameTo(tmp) && b.renameTo(a) && tmp.renameTo(b)) currentPage = target;
-        showDoc();
+        showEditor();
     }
 
     void renumber() {
@@ -1772,20 +1816,7 @@ public class MainActivity extends Activity {
     }
 
     void filterDialog(File f, boolean allPages) {
-        String[] items = {t("Enhance (document)", "এনহ্যান্স (ডকুমেন্ট)"),
-                t("Grayscale", "সাদা-কালো ধূসর"), t("Black & white", "সাদা-কালো"),
-                t("Brighten", "উজ্জ্বল করুন"), t("Magic Color", "ম্যাজিক কালার"),
-                t("Remove Shadow", "ছায়া দূর করুন"), t("Sharpen", "শার্প করুন")};
-        String title = allPages ? t("Filter all pages", "সব পৃষ্ঠায় ফিল্টার") : t("Filter", "ফিল্টার");
-        new AlertDialog.Builder(this).setTitle(title).setItems(items, (d, i) -> {
-            if (allPages) {
-                for (File page : pages(currentDoc)) ImageOps.applyFilter(page, i);
-                toast(t("Filter applied to all pages", "সব পৃষ্ঠায় ফিল্টার দেওয়া হয়েছে"));
-            } else {
-                ImageOps.applyFilter(f, i);
-            }
-            showDoc();
-        }).show();
+        Screens.showFilters(this, f, allPages);
     }
 
     void cropDialog(File f) {
@@ -1815,7 +1846,7 @@ public class MainActivity extends Activity {
                             ImageOps.saveBitmap(out, f);
                         }
                     }
-                    showDoc();
+                    showEditor();
                 }).setNegativeButton(t("Cancel", "বাতিল"), null).show();
     }
 
@@ -2020,7 +2051,7 @@ public class MainActivity extends Activity {
         c.drawBitmap(sig, null, dest, new Paint(Paint.FILTER_BITMAP_FLAG));
         ImageOps.saveBitmap(out, page);
         toast(t("Signature stamped", "স্বাক্ষর বসানো হয়েছে"));
-        showDoc();
+        showEditor();
     }
 
     // ---------- Annotate ----------
@@ -2065,7 +2096,7 @@ public class MainActivity extends Activity {
         save.setOnClickListener(v -> {
             ImageOps.saveBitmap(draw.renderFlattened(), page);
             toast(t("Saved", "রাখা হয়েছে"));
-            showDoc();
+            showEditor();
         });
         bar2.addView(cancel);
         bar2.addView(save);
@@ -2102,12 +2133,12 @@ public class MainActivity extends Activity {
         Button cancel = button(t("Cancel", "বাতিল"), 0xFF333333, Color.WHITE);
         cancel.setOnClickListener(v -> showDoc());
         Button auto = button(t("Auto", "অটো"), 0xFF333333, Color.WHITE);
-        auto.setOnClickListener(v -> { ImageOps.autoTrim(this, page); showDoc(); });
+        auto.setOnClickListener(v -> { ImageOps.autoTrim(this, page); Screens.returnFromEdit(this); });
         Button apply = button(t("Apply Crop", "ক্রপ করুন"), TEAL, Color.WHITE);
         apply.setOnClickListener(v -> {
             Bitmap out = crop.renderCropped();
             if (out != null) ImageOps.saveBitmap(out, page);
-            showDoc();
+            Screens.returnFromEdit(this);
         });
         bar.addView(cancel);
         bar.addView(auto);
@@ -2120,6 +2151,7 @@ public class MainActivity extends Activity {
 
     @Override public void onBackPressed() {
         if (cameraScreenVisible) exitCamera();
+        else if (currentDoc != null && !"doc".equals(screenState)) showDoc();
         else if (currentDoc != null) showTab(TAB_HOME);
         else if (currentTab != TAB_HOME) showTab(TAB_HOME);
         else super.onBackPressed();
