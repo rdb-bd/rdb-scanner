@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.View;
 
@@ -239,3 +240,141 @@ import java.util.List;
         }
     }
 
+/** Drawn icons, no image files needed. */
+final class Views {
+    private Views() { }
+
+    static Bitmap iconBitmap(int type, int color, int size) {
+        Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(bmp);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setColor(color);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(size * 0.07f);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        float s = size;
+        switch (type) {
+            case MainActivity.ICON_SCAN: {
+                float m = s * 0.18f, l = s * 0.24f;
+                c.drawLine(m, m + l, m, m, p); c.drawLine(m, m, m + l, m, p);
+                c.drawLine(s - m - l, m, s - m, m, p); c.drawLine(s - m, m, s - m, m + l, p);
+                c.drawLine(s - m, s - m - l, s - m, s - m, p); c.drawLine(s - m, s - m, s - m - l, s - m, p);
+                c.drawLine(m + l, s - m, m, s - m, p); c.drawLine(m, s - m, m, s - m - l, p);
+                c.drawLine(s * 0.3f, s * 0.5f, s * 0.7f, s * 0.5f, p);
+                break;
+            }
+            case MainActivity.ICON_PDF: case MainActivity.ICON_FILES: {
+                RectF r = new RectF(s * 0.26f, s * 0.14f, s * 0.74f, s * 0.86f);
+                c.drawRoundRect(r, s * 0.06f, s * 0.06f, p);
+                if (type == MainActivity.ICON_PDF) {
+                    p.setStyle(Paint.Style.FILL);
+                    p.setTextSize(s * 0.24f);
+                    p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+                    p.setTextAlign(Paint.Align.CENTER);
+                    c.drawText("PDF", s * 0.5f, s * 0.6f, p);
+                } else {
+                    c.drawLine(s * 0.38f, s * 0.38f, s * 0.62f, s * 0.38f, p);
+                    c.drawLine(s * 0.38f, s * 0.52f, s * 0.62f, s * 0.52f, p);
+                    c.drawLine(s * 0.38f, s * 0.66f, s * 0.54f, s * 0.66f, p);
+                }
+                break;
+            }
+            case MainActivity.ICON_IMAGE: {
+                RectF r = new RectF(s * 0.14f, s * 0.2f, s * 0.86f, s * 0.8f);
+                c.drawRoundRect(r, s * 0.06f, s * 0.06f, p);
+                p.setStyle(Paint.Style.FILL);
+                c.drawCircle(s * 0.34f, s * 0.38f, s * 0.07f, p);
+                Path path = new Path();
+                path.moveTo(s * 0.18f, s * 0.76f);
+                path.lineTo(s * 0.44f, s * 0.48f);
+                path.lineTo(s * 0.6f, s * 0.64f);
+                path.lineTo(s * 0.7f, s * 0.54f);
+                path.lineTo(s * 0.82f, s * 0.76f);
+                path.close();
+                c.drawPath(path, p);
+                break;
+            }
+            case MainActivity.ICON_FOLDER: {
+                Path path = new Path();
+                path.moveTo(s * 0.14f, s * 0.3f);
+                path.lineTo(s * 0.42f, s * 0.3f);
+                path.lineTo(s * 0.52f, s * 0.42f);
+                path.lineTo(s * 0.86f, s * 0.42f);
+                path.lineTo(s * 0.86f, s * 0.76f);
+                path.lineTo(s * 0.14f, s * 0.76f);
+                path.close();
+                c.drawPath(path, p);
+                break;
+            }
+            case MainActivity.ICON_ID: {
+                RectF r = new RectF(s * 0.12f, s * 0.24f, s * 0.88f, s * 0.76f);
+                c.drawRoundRect(r, s * 0.06f, s * 0.06f, p);
+                p.setStyle(Paint.Style.FILL);
+                c.drawCircle(s * 0.32f, s * 0.44f, s * 0.09f, p);
+                c.drawRoundRect(new RectF(s * 0.2f, s * 0.58f, s * 0.44f, s * 0.68f), s * 0.04f, s * 0.04f, p);
+                p.setStyle(Paint.Style.STROKE);
+                c.drawLine(s * 0.54f, s * 0.4f, s * 0.78f, s * 0.4f, p);
+                c.drawLine(s * 0.54f, s * 0.54f, s * 0.78f, s * 0.54f, p);
+                break;
+            }
+            case MainActivity.ICON_TEXT: {
+                p.setStyle(Paint.Style.FILL);
+                p.setTextSize(s * 0.72f);
+                p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+                p.setTextAlign(Paint.Align.CENTER);
+                c.drawText("T", s * 0.5f, s * 0.76f, p);
+                break;
+            }
+            case MainActivity.ICON_HEART: {
+                p.setStyle(Paint.Style.FILL);
+                Path path = new Path();
+                path.moveTo(s * 0.5f, s * 0.84f);
+                path.cubicTo(s * 0.1f, s * 0.56f, s * 0.16f, s * 0.16f, s * 0.38f, s * 0.16f);
+                path.cubicTo(s * 0.46f, s * 0.16f, s * 0.5f, s * 0.24f, s * 0.5f, s * 0.3f);
+                path.cubicTo(s * 0.5f, s * 0.24f, s * 0.54f, s * 0.16f, s * 0.62f, s * 0.16f);
+                path.cubicTo(s * 0.84f, s * 0.16f, s * 0.9f, s * 0.56f, s * 0.5f, s * 0.84f);
+                c.drawPath(path, p);
+                break;
+            }
+            case MainActivity.ICON_GRID: {
+                p.setStyle(Paint.Style.FILL);
+                float m = s * 0.18f, g = s * 0.08f, w = (s - 2 * m - g) / 2;
+                c.drawRoundRect(new RectF(m, m, m + w, m + w), s * 0.05f, s * 0.05f, p);
+                c.drawRoundRect(new RectF(m + w + g, m, s - m, m + w), s * 0.05f, s * 0.05f, p);
+                c.drawRoundRect(new RectF(m, m + w + g, m + w, s - m), s * 0.05f, s * 0.05f, p);
+                c.drawRoundRect(new RectF(m + w + g, m + w + g, s - m, s - m), s * 0.05f, s * 0.05f, p);
+                break;
+            }
+            case MainActivity.ICON_CAMERA: {
+                RectF r = new RectF(s * 0.1f, s * 0.3f, s * 0.9f, s * 0.78f);
+                c.drawRoundRect(r, s * 0.08f, s * 0.08f, p);
+                c.drawLine(s * 0.36f, s * 0.3f, s * 0.44f, s * 0.18f, p);
+                c.drawLine(s * 0.44f, s * 0.18f, s * 0.6f, s * 0.18f, p);
+                c.drawLine(s * 0.6f, s * 0.18f, s * 0.68f, s * 0.3f, p);
+                c.drawCircle(s * 0.5f, s * 0.54f, s * 0.15f, p);
+                break;
+            }
+            case MainActivity.ICON_HOME: {
+                Path path = new Path();
+                path.moveTo(s * 0.16f, s * 0.48f);
+                path.lineTo(s * 0.5f, s * 0.16f);
+                path.lineTo(s * 0.84f, s * 0.48f);
+                c.drawPath(path, p);
+                c.drawLine(s * 0.26f, s * 0.42f, s * 0.26f, s * 0.84f, p);
+                c.drawLine(s * 0.26f, s * 0.84f, s * 0.74f, s * 0.84f, p);
+                c.drawLine(s * 0.74f, s * 0.84f, s * 0.74f, s * 0.42f, p);
+                break;
+            }
+            case MainActivity.ICON_ME: {
+                c.drawCircle(s * 0.5f, s * 0.34f, s * 0.17f, p);
+                Path path = new Path();
+                path.moveTo(s * 0.18f, s * 0.86f);
+                path.cubicTo(s * 0.22f, s * 0.62f, s * 0.78f, s * 0.62f, s * 0.82f, s * 0.86f);
+                c.drawPath(path, p);
+                break;
+            }
+        }
+        return bmp;
+    }
+
+}

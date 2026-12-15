@@ -214,136 +214,7 @@ public class MainActivity extends Activity {
             ICON_HOME = 9, ICON_FILES = 10, ICON_ME = 11;
 
     Bitmap iconBitmap(int type, int color, int size) {
-        Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
-        Canvas c = new Canvas(bmp);
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(color);
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(size * 0.07f);
-        p.setStrokeCap(Paint.Cap.ROUND);
-        float s = size;
-        switch (type) {
-            case ICON_SCAN: {
-                float m = s * 0.18f, l = s * 0.24f;
-                c.drawLine(m, m + l, m, m, p); c.drawLine(m, m, m + l, m, p);
-                c.drawLine(s - m - l, m, s - m, m, p); c.drawLine(s - m, m, s - m, m + l, p);
-                c.drawLine(s - m, s - m - l, s - m, s - m, p); c.drawLine(s - m, s - m, s - m - l, s - m, p);
-                c.drawLine(m + l, s - m, m, s - m, p); c.drawLine(m, s - m, m, s - m - l, p);
-                c.drawLine(s * 0.3f, s * 0.5f, s * 0.7f, s * 0.5f, p);
-                break;
-            }
-            case ICON_PDF: case ICON_FILES: {
-                RectF r = new RectF(s * 0.26f, s * 0.14f, s * 0.74f, s * 0.86f);
-                c.drawRoundRect(r, s * 0.06f, s * 0.06f, p);
-                if (type == ICON_PDF) {
-                    p.setStyle(Paint.Style.FILL);
-                    p.setTextSize(s * 0.24f);
-                    p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-                    p.setTextAlign(Paint.Align.CENTER);
-                    c.drawText("PDF", s * 0.5f, s * 0.6f, p);
-                } else {
-                    c.drawLine(s * 0.38f, s * 0.38f, s * 0.62f, s * 0.38f, p);
-                    c.drawLine(s * 0.38f, s * 0.52f, s * 0.62f, s * 0.52f, p);
-                    c.drawLine(s * 0.38f, s * 0.66f, s * 0.54f, s * 0.66f, p);
-                }
-                break;
-            }
-            case ICON_IMAGE: {
-                RectF r = new RectF(s * 0.14f, s * 0.2f, s * 0.86f, s * 0.8f);
-                c.drawRoundRect(r, s * 0.06f, s * 0.06f, p);
-                p.setStyle(Paint.Style.FILL);
-                c.drawCircle(s * 0.34f, s * 0.38f, s * 0.07f, p);
-                Path path = new Path();
-                path.moveTo(s * 0.18f, s * 0.76f);
-                path.lineTo(s * 0.44f, s * 0.48f);
-                path.lineTo(s * 0.6f, s * 0.64f);
-                path.lineTo(s * 0.7f, s * 0.54f);
-                path.lineTo(s * 0.82f, s * 0.76f);
-                path.close();
-                c.drawPath(path, p);
-                break;
-            }
-            case ICON_FOLDER: {
-                Path path = new Path();
-                path.moveTo(s * 0.14f, s * 0.3f);
-                path.lineTo(s * 0.42f, s * 0.3f);
-                path.lineTo(s * 0.52f, s * 0.42f);
-                path.lineTo(s * 0.86f, s * 0.42f);
-                path.lineTo(s * 0.86f, s * 0.76f);
-                path.lineTo(s * 0.14f, s * 0.76f);
-                path.close();
-                c.drawPath(path, p);
-                break;
-            }
-            case ICON_ID: {
-                RectF r = new RectF(s * 0.12f, s * 0.24f, s * 0.88f, s * 0.76f);
-                c.drawRoundRect(r, s * 0.06f, s * 0.06f, p);
-                p.setStyle(Paint.Style.FILL);
-                c.drawCircle(s * 0.32f, s * 0.44f, s * 0.09f, p);
-                c.drawRoundRect(new RectF(s * 0.2f, s * 0.58f, s * 0.44f, s * 0.68f), s * 0.04f, s * 0.04f, p);
-                p.setStyle(Paint.Style.STROKE);
-                c.drawLine(s * 0.54f, s * 0.4f, s * 0.78f, s * 0.4f, p);
-                c.drawLine(s * 0.54f, s * 0.54f, s * 0.78f, s * 0.54f, p);
-                break;
-            }
-            case ICON_TEXT: {
-                p.setStyle(Paint.Style.FILL);
-                p.setTextSize(s * 0.72f);
-                p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-                p.setTextAlign(Paint.Align.CENTER);
-                c.drawText("T", s * 0.5f, s * 0.76f, p);
-                break;
-            }
-            case ICON_HEART: {
-                p.setStyle(Paint.Style.FILL);
-                Path path = new Path();
-                path.moveTo(s * 0.5f, s * 0.84f);
-                path.cubicTo(s * 0.1f, s * 0.56f, s * 0.16f, s * 0.16f, s * 0.38f, s * 0.16f);
-                path.cubicTo(s * 0.46f, s * 0.16f, s * 0.5f, s * 0.24f, s * 0.5f, s * 0.3f);
-                path.cubicTo(s * 0.5f, s * 0.24f, s * 0.54f, s * 0.16f, s * 0.62f, s * 0.16f);
-                path.cubicTo(s * 0.84f, s * 0.16f, s * 0.9f, s * 0.56f, s * 0.5f, s * 0.84f);
-                c.drawPath(path, p);
-                break;
-            }
-            case ICON_GRID: {
-                p.setStyle(Paint.Style.FILL);
-                float m = s * 0.18f, g = s * 0.08f, w = (s - 2 * m - g) / 2;
-                c.drawRoundRect(new RectF(m, m, m + w, m + w), s * 0.05f, s * 0.05f, p);
-                c.drawRoundRect(new RectF(m + w + g, m, s - m, m + w), s * 0.05f, s * 0.05f, p);
-                c.drawRoundRect(new RectF(m, m + w + g, m + w, s - m), s * 0.05f, s * 0.05f, p);
-                c.drawRoundRect(new RectF(m + w + g, m + w + g, s - m, s - m), s * 0.05f, s * 0.05f, p);
-                break;
-            }
-            case ICON_CAMERA: {
-                RectF r = new RectF(s * 0.1f, s * 0.3f, s * 0.9f, s * 0.78f);
-                c.drawRoundRect(r, s * 0.08f, s * 0.08f, p);
-                c.drawLine(s * 0.36f, s * 0.3f, s * 0.44f, s * 0.18f, p);
-                c.drawLine(s * 0.44f, s * 0.18f, s * 0.6f, s * 0.18f, p);
-                c.drawLine(s * 0.6f, s * 0.18f, s * 0.68f, s * 0.3f, p);
-                c.drawCircle(s * 0.5f, s * 0.54f, s * 0.15f, p);
-                break;
-            }
-            case ICON_HOME: {
-                Path path = new Path();
-                path.moveTo(s * 0.16f, s * 0.48f);
-                path.lineTo(s * 0.5f, s * 0.16f);
-                path.lineTo(s * 0.84f, s * 0.48f);
-                c.drawPath(path, p);
-                c.drawLine(s * 0.26f, s * 0.42f, s * 0.26f, s * 0.84f, p);
-                c.drawLine(s * 0.26f, s * 0.84f, s * 0.74f, s * 0.84f, p);
-                c.drawLine(s * 0.74f, s * 0.84f, s * 0.74f, s * 0.42f, p);
-                break;
-            }
-            case ICON_ME: {
-                c.drawCircle(s * 0.5f, s * 0.34f, s * 0.17f, p);
-                Path path = new Path();
-                path.moveTo(s * 0.18f, s * 0.86f);
-                path.cubicTo(s * 0.22f, s * 0.62f, s * 0.78f, s * 0.62f, s * 0.82f, s * 0.86f);
-                c.drawPath(path, p);
-                break;
-            }
-        }
-        return bmp;
+        return Views.iconBitmap(type, color, size);
     }
 
     // ---------- Navigation ----------
@@ -827,8 +698,8 @@ public class MainActivity extends Activity {
         page.setPadding(dp(16), dp(14), dp(16), dp(90));
         page.setBackgroundColor(0xFFF6F6F4);
         page.addView(text("RDB Scanner", 26, INK, true));
-        page.addView(text(t("Version 2.1 — free forever, no ads, no watermark.",
-                "ভার্সন 2.1 — চিরদিন ফ্রি, বিজ্ঞাপন ছাড়া, ওয়াটারমার্ক ছাড়া।"), 15, MUTED, false));
+        page.addView(text(t("Version 2.2 — free forever, no ads, no watermark.",
+                "ভার্সন 2.2 — চিরদিন ফ্রি, বিজ্ঞাপন ছাড়া, ওয়াটারমার্ক ছাড়া।"), 15, MUTED, false));
         TextView about = text(t("Built by RDB.BD, a non-political, non-profit humanitarian platform in Bangladesh. Everything you scan stays on your phone.",
                 "বাংলাদেশের অরাজনৈতিক, অলাভজনক মানবিক প্ল্যাটফর্ম RDB.BD-এর তৈরি। আপনার স্ক্যান করা সবকিছু আপনার ফোনেই থাকে।"), 15, INK, false);
         about.setPadding(0, dp(16), 0, dp(16));
@@ -1515,6 +1386,7 @@ public class MainActivity extends Activity {
             int degrees = rotation == android.view.Surface.ROTATION_90 ? 90
                     : rotation == android.view.Surface.ROTATION_180 ? 180
                     : rotation == android.view.Surface.ROTATION_270 ? 270 : 0;
+            builder.set(android.hardware.camera2.CaptureRequest.JPEG_QUALITY, (byte) 100);
             builder.set(android.hardware.camera2.CaptureRequest.JPEG_ORIENTATION,
                     (sensorOrientation - degrees + 360) % 360);
             captureSession.capture(builder.build(),
@@ -1542,7 +1414,7 @@ public class MainActivity extends Activity {
         ImageOps.autoTrim(this, pendingCapture);
         switch (cameraMode) {
             case MODE_BATCH:
-                ImageOps.applyFilter(pendingCapture, 0);
+                ImageOps.applyFilter(pendingCapture, 7);
                 updateBatchInfo();
                 break;
             case MODE_ID:
@@ -1568,7 +1440,7 @@ public class MainActivity extends Activity {
                 toast(t("Signature cleaned to black and white", "স্বাক্ষর সাদা-কালো করে পরিষ্কার করা হয়েছে"));
                 break;
             case MODE_ERASE:
-                ImageOps.applyFilter(pendingCapture, 0);
+                ImageOps.applyFilter(pendingCapture, 7);
                 ImageOps.applyFilter(pendingCapture, 3);
                 closeCameraScreen();
                 currentPage = pages(currentDoc).size() - 1;
@@ -1576,14 +1448,14 @@ public class MainActivity extends Activity {
                 toast(t("Background cleaned", "পেছনের অংশ পরিষ্কার করা হয়েছে"));
                 break;
             case MODE_WORD:
-                ImageOps.applyFilter(pendingCapture, 0);
+                ImageOps.applyFilter(pendingCapture, 7);
                 closeCameraScreen();
                 currentPage = pages(currentDoc).size() - 1;
                 showPreview();
                 Ocr.extractText(this, currentDoc);
                 break;
             default: // MODE_SINGLE
-                ImageOps.applyFilter(pendingCapture, 0);
+                ImageOps.applyFilter(pendingCapture, 7);
                 closeCameraScreen();
                 currentPage = pages(currentDoc).size() - 1;
                 showPreview();
@@ -1819,36 +1691,7 @@ public class MainActivity extends Activity {
         Screens.showFilters(this, f, allPages);
     }
 
-    void cropDialog(File f) {
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(20), dp(10), dp(20), dp(10));
-        TextView label = text(t("Crop margins: 0%", "ক্রপ মার্জিন: ০%"), 15, INK, false);
-        SeekBar seek = new SeekBar(this);
-        seek.setMax(40);
-        seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            public void onProgressChanged(SeekBar s, int p, boolean u) {
-                label.setText(t("Crop margins: ", "ক্রপ মার্জিন: ") + p + "%");
-            }
-            public void onStartTrackingTouch(SeekBar s) { }
-            public void onStopTrackingTouch(SeekBar s) { }
-        });
-        box.addView(label); box.addView(seek);
-        new AlertDialog.Builder(this).setTitle(t("Crop", "ক্রপ")).setView(box)
-                .setPositiveButton("OK", (d, i) -> {
-                    int pct = seek.getProgress();
-                    if (pct > 0) {
-                        Bitmap src = ImageOps.decodeScaled(f, MAX_IMAGE_DIM);
-                        if (src != null) {
-                            int mx = src.getWidth() * pct / 100, my = src.getHeight() * pct / 100;
-                            Bitmap out = Bitmap.createBitmap(src, mx, my,
-                                    src.getWidth() - 2 * mx, src.getHeight() - 2 * my);
-                            ImageOps.saveBitmap(out, f);
-                        }
-                    }
-                    showEditor();
-                }).setNegativeButton(t("Cancel", "বাতিল"), null).show();
-    }
+
 
     // ---------- PDF ----------
     File buildPdf(File doc) {
@@ -1901,251 +1744,19 @@ public class MainActivity extends Activity {
         return out;
     }
 
-    void pdfSettingsDialog() {
-        SharedPreferences prefs = getSharedPreferences("settings", MODE_PRIVATE);
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(20), dp(10), dp(20), dp(10));
-        String[] sizeNames = {"A4", "Letter", "Legal"};
-        String[] qualityNames = {t("High", "উচ্চ"), t("Medium", "মাঝারি"), t("Small file", "ছোট ফাইল")};
-        final int[] sizeSel = {prefs.getInt("pdf_size", 0)};
-        final int[] qualitySel = {prefs.getInt("pdf_quality", 0)};
-        final boolean[] pageNum = {prefs.getBoolean("pdf_pagenum", false)};
-        Button sizeBtn = button(t("Page size: ", "পৃষ্ঠার মাপ: ") + sizeNames[sizeSel[0]], 0xFFFFFFFF, INK);
-        sizeBtn.setOnClickListener(v -> {
-            sizeSel[0] = (sizeSel[0] + 1) % 3;
-            sizeBtn.setText(t("Page size: ", "পৃষ্ঠার মাপ: ") + sizeNames[sizeSel[0]]);
-        });
-        Button qualityBtn = button(t("Quality: ", "মান: ") + qualityNames[qualitySel[0]], 0xFFFFFFFF, INK);
-        qualityBtn.setOnClickListener(v -> {
-            qualitySel[0] = (qualitySel[0] + 1) % 3;
-            qualityBtn.setText(t("Quality: ", "মান: ") + qualityNames[qualitySel[0]]);
-        });
-        Button pageNumBtn = button(t("Page numbers: ", "পৃষ্ঠা নম্বর: ") + (pageNum[0] ? t("On", "চালু") : t("Off", "বন্ধ")), 0xFFFFFFFF, INK);
-        pageNumBtn.setOnClickListener(v -> {
-            pageNum[0] = !pageNum[0];
-            pageNumBtn.setText(t("Page numbers: ", "পৃষ্ঠা নম্বর: ") + (pageNum[0] ? t("On", "চালু") : t("Off", "বন্ধ")));
-        });
-        EditText wm = new EditText(this);
-        wm.setHint(t("Watermark text (optional)", "ওয়াটারমার্ক লেখা (ঐচ্ছিক)"));
-        wm.setText(prefs.getString("pdf_watermark", ""));
-        box.addView(sizeBtn);
-        box.addView(qualityBtn);
-        box.addView(pageNumBtn);
-        box.addView(wm);
-        new AlertDialog.Builder(this).setTitle(t("PDF Settings", "PDF সেটিংস")).setView(box)
-                .setPositiveButton(t("Save", "রাখুন"), (d, i) -> prefs.edit()
-                        .putInt("pdf_size", sizeSel[0])
-                        .putInt("pdf_quality", qualitySel[0])
-                        .putBoolean("pdf_pagenum", pageNum[0])
-                        .putString("pdf_watermark", wm.getText().toString())
-                        .apply())
-                .setNegativeButton(t("Cancel", "বাতিল"), null).show();
-    }
-
-    void savePdfToDownloads(File doc) {
-        File pdf = buildPdf(doc);
-        if (pdf == null) { toast(t("Could not create PDF", "PDF তৈরি করা যায়নি")); return; }
-        try {
-            if (Build.VERSION.SDK_INT >= 29) {
-                ContentValues cv = new ContentValues();
-                cv.put(MediaStore.Downloads.DISPLAY_NAME, doc.getName() + ".pdf");
-                cv.put(MediaStore.Downloads.MIME_TYPE, "application/pdf");
-                Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
-                try (InputStream in = new FileInputStream(pdf);
-                     OutputStream out = getContentResolver().openOutputStream(uri)) {
-                    byte[] buf = new byte[8192]; int n;
-                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-                }
-            } else {
-                File dest = new File(Environment.getExternalStoragePublicDirectory(
-                        Environment.DIRECTORY_DOWNLOADS), doc.getName() + ".pdf");
-                try (InputStream in = new FileInputStream(pdf);
-                     OutputStream out = new FileOutputStream(dest)) {
-                    byte[] buf = new byte[8192]; int n;
-                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-                }
-            }
-            toast(t("PDF saved to Downloads", "PDF Downloads-এ রাখা হয়েছে"));
-        } catch (Exception e) {
-            toast(t("Save failed: ", "রাখা যায়নি: ") + e.getMessage());
-        }
-    }
-
-    void sharePdf(File doc) {
-        File pdf = buildPdf(doc);
-        if (pdf == null) { toast(t("Could not create PDF", "PDF তৈরি করা যায়নি")); return; }
-        Intent i = new Intent(Intent.ACTION_SEND);
-        i.setType("application/pdf");
-        i.putExtra(Intent.EXTRA_STREAM, FileProvider.uriFor(pdf));
-        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        startActivity(Intent.createChooser(i, t("Share PDF", "PDF শেয়ার করুন")));
-    }
-
-    void shareImages(File doc) {
-        ArrayList<Uri> uris = new ArrayList<>();
-        for (File f : pages(doc)) uris.add(FileProvider.uriFor(f));
-        if (uris.isEmpty()) return;
-        Intent i = new Intent(Intent.ACTION_SEND_MULTIPLE);
-        i.setType("image/jpeg");
-        i.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        startActivity(Intent.createChooser(i, t("Share images", "ছবি শেয়ার করুন")));
-    }
-
-    // ---------- Signature ----------
     File signatureFile() {
         File dir = new File(getFilesDir(), "signatures");
         if (!dir.exists()) dir.mkdirs();
         return new File(dir, "signature.png");
     }
 
-    void signatureDialog(File page) {
-        String[] items = {t("Draw new signature", "নতুন স্বাক্ষর আঁকুন"),
-                t("Stamp saved signature", "রাখা স্বাক্ষর বসান")};
-        new AlertDialog.Builder(this).setTitle(t("Signature", "স্বাক্ষর")).setItems(items, (d, i) -> {
-            if (i == 0) drawSignature(page);
-            else stampSignature(page);
-        }).show();
-    }
-
-    void drawSignature(File page) {
-        DrawView draw = new DrawView(this, null);
-        draw.setBackgroundColor(Color.WHITE);
-        draw.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(260)));
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.addView(draw);
-        Button clear = button(t("Clear", "মুছুন"), 0xFFFFFFFF, INK);
-        clear.setOnClickListener(v -> draw.clear());
-        box.addView(clear);
-        new AlertDialog.Builder(this).setTitle(t("Draw your signature", "আপনার স্বাক্ষর আঁকুন"))
-                .setView(box)
-                .setPositiveButton(t("Save and stamp", "রেখে বসান"), (d, i) -> {
-                    Bitmap sig = draw.renderTransparent();
-                    try (OutputStream out = new FileOutputStream(signatureFile())) {
-                        sig.compress(Bitmap.CompressFormat.PNG, 100, out);
-                    } catch (Exception ignored) { }
-                    stampSignature(page);
-                })
-                .setNegativeButton(t("Cancel", "বাতিল"), null).show();
-    }
-
-    void stampSignature(File page) {
-        File sigFile = signatureFile();
-        if (!sigFile.exists()) {
-            toast(t("No saved signature yet", "এখনো কোনো স্বাক্ষর রাখা নেই"));
-            drawSignature(page);
-            return;
-        }
-        Bitmap bmp = ImageOps.decodeScaled(page, MAX_IMAGE_DIM);
-        Bitmap sig = BitmapFactory.decodeFile(sigFile.getAbsolutePath());
-        if (bmp == null || sig == null) return;
-        Bitmap out = bmp.copy(Bitmap.Config.ARGB_8888, true);
-        Canvas c = new Canvas(out);
-        int sigW = out.getWidth() * 2 / 5;
-        int sigH = sig.getHeight() * sigW / Math.max(1, sig.getWidth());
-        RectF dest = new RectF(out.getWidth() - sigW - dp(30), out.getHeight() - sigH - dp(30),
-                out.getWidth() - dp(30), out.getHeight() - dp(30));
-        c.drawBitmap(sig, null, dest, new Paint(Paint.FILTER_BITMAP_FLAG));
-        ImageOps.saveBitmap(out, page);
-        toast(t("Signature stamped", "স্বাক্ষর বসানো হয়েছে"));
-        showEditor();
-    }
-
-    // ---------- Annotate ----------
-    void annotatePage(File page) {
-        Bitmap bmp = ImageOps.decodeScaled(page, MAX_IMAGE_DIM);
-        if (bmp == null) return;
-        bottomNav.setVisibility(View.GONE);
-        fab.setVisibility(View.GONE);
-        selectionBar.setVisibility(View.GONE);
-        content.removeAllViews();
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        DrawView draw = new DrawView(this, bmp);
-        draw.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        layout.addView(draw);
-        LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setGravity(Gravity.CENTER);
-        bar.setPadding(dp(8), dp(8), dp(8), dp(16));
-        int[] colors = {0xFFB02028, 0xFF1D4ED8, 0xFF141613, 0xFF0B5D3B};
-        String[] names = {t("Red", "লাল"), t("Blue", "নীল"), t("Black", "কালো"), t("Green", "সবুজ")};
-        for (int i = 0; i < colors.length; i++) {
-            Button b = toolButton(names[i], colors[i]);
-            final int color = colors[i];
-            b.setOnClickListener(v -> draw.setColor(color));
-            bar.addView(b);
-        }
-        Button undo = toolButton(t("Undo", "ফেরত"), INK);
-        undo.setOnClickListener(v -> draw.undo());
-        bar.addView(undo);
-        layout.addView(bar);
-        LinearLayout bar2 = new LinearLayout(this);
-        bar2.setOrientation(LinearLayout.HORIZONTAL);
-        bar2.setGravity(Gravity.CENTER);
-        bar2.setPadding(dp(8), 0, dp(8), dp(16));
-        Button cancel = button(t("Cancel", "বাতিল"), 0xFFFFFFFF, INK);
-        cancel.setOnClickListener(v -> showDoc());
-        Button save = button(t("Save", "রাখুন"), GREEN, Color.WHITE);
-        save.setOnClickListener(v -> {
-            ImageOps.saveBitmap(draw.renderFlattened(), page);
-            toast(t("Saved", "রাখা হয়েছে"));
-            showEditor();
-        });
-        bar2.addView(cancel);
-        bar2.addView(save);
-        layout.addView(bar2);
-        content.addView(layout);
-    }
-
-    // ---------- Manual 4-corner crop ----------
-    void manualCrop(File page) {
-        Bitmap bmp = ImageOps.decodeScaled(page, MAX_IMAGE_DIM);
-        if (bmp == null) return;
-        bottomNav.setVisibility(View.GONE);
-        fab.setVisibility(View.GONE);
-        selectionBar.setVisibility(View.GONE);
-        content.removeAllViews();
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setBackgroundColor(0xFF1A1A1A);
-        layout.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        TextView hint = text(t("Drag the corners to the document edges",
-                "কোনাগুলো টেনে ডকুমেন্টের কিনারায় বসান"), 15, Color.WHITE, false);
-        hint.setGravity(Gravity.CENTER);
-        hint.setPadding(dp(12), dp(14), dp(12), dp(8));
-        layout.addView(hint);
-        CropView crop = new CropView(this, bmp);
-        crop.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        layout.addView(crop);
-        LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setGravity(Gravity.CENTER);
-        bar.setPadding(dp(8), dp(10), dp(8), dp(18));
-        Button cancel = button(t("Cancel", "বাতিল"), 0xFF333333, Color.WHITE);
-        cancel.setOnClickListener(v -> showDoc());
-        Button auto = button(t("Auto", "অটো"), 0xFF333333, Color.WHITE);
-        auto.setOnClickListener(v -> { ImageOps.autoTrim(this, page); Screens.returnFromEdit(this); });
-        Button apply = button(t("Apply Crop", "ক্রপ করুন"), TEAL, Color.WHITE);
-        apply.setOnClickListener(v -> {
-            Bitmap out = crop.renderCropped();
-            if (out != null) ImageOps.saveBitmap(out, page);
-            Screens.returnFromEdit(this);
-        });
-        bar.addView(cancel);
-        bar.addView(auto);
-        bar.addView(apply);
-        layout.addView(bar);
-        content.addView(layout);
-    }
+    void pdfSettingsDialog() { Screens.pdfSettingsDialog(this); }
+    void savePdfToDownloads(File doc) { Screens.savePdfToDownloads(this, doc); }
+    void sharePdf(File doc) { Screens.sharePdf(this, doc); }
+    void shareImages(File doc) { Screens.shareImages(this, doc); }
+    void signatureDialog(File page) { Screens.signatureDialog(this, page); }
+    void annotatePage(File page) { Screens.annotatePage(this, page); }
+    void manualCrop(File page) { Screens.manualCrop(this, page); }
 
     void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
 

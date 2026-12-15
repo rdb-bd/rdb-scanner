@@ -1,7 +1,18 @@
 package bd.rdb.scanner;
 
 import android.app.AlertDialog;
+import android.provider.MediaStore;
+import android.os.Environment;
+import android.os.Build;
+import android.content.ContentValues;
+import android.net.Uri;
+import android.content.SharedPreferences;
+import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.RectF;
+import android.graphics.Paint;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.drawable.GradientDrawable;
@@ -21,6 +32,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.ArrayList;
 import java.util.List;
 
 /** Preview-after-capture and document-view screens (CamScanner-style flow). */
@@ -41,7 +53,7 @@ final class Screens {
 
         LinearLayout page = new LinearLayout(a);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setBackgroundColor(0xFF141414);
+        page.setBackgroundColor(Color.WHITE);
         page.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
 
@@ -49,11 +61,11 @@ final class Screens {
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.setPadding(a.dp(10), a.dp(12), a.dp(14), a.dp(8));
-        TextView backBtn = a.text("←", 28, Color.WHITE, false);
+        TextView backBtn = a.text("←", 28, MainActivity.INK, false);
         backBtn.setPadding(a.dp(8), 0, a.dp(12), 0);
         backBtn.setOnClickListener(v -> showDoc(a));
         head.addView(backBtn);
-        TextView title = a.text(a.currentDoc.getName(), 18, Color.WHITE, false);
+        TextView title = a.text(a.currentDoc.getName(), 18, MainActivity.INK, false);
         title.setSingleLine(true);
         title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         title.setLayoutParams(new LinearLayout.LayoutParams(0,
@@ -99,14 +111,14 @@ final class Screens {
         pager.setOrientation(LinearLayout.HORIZONTAL);
         pager.setGravity(Gravity.CENTER);
         pager.setPadding(0, a.dp(8), 0, a.dp(4));
-        TextView prev = a.text("‹", 30, Color.WHITE, false);
+        TextView prev = a.text("‹", 30, MainActivity.INK, false);
         prev.setPadding(a.dp(20), 0, a.dp(20), 0);
         prev.setOnClickListener(v -> {
             if (a.currentPage > 0) { a.currentPage--; a.compareOriginal = false; showPreview(a); }
         });
         pager.addView(prev);
-        pager.addView(a.text((a.currentPage + 1) + "/" + pgs.size(), 16, Color.WHITE, false));
-        TextView next = a.text("›", 30, Color.WHITE, false);
+        pager.addView(a.text((a.currentPage + 1) + "/" + pgs.size(), 16, MainActivity.INK, false));
+        TextView next = a.text("›", 30, MainActivity.INK, false);
         next.setPadding(a.dp(20), 0, a.dp(20), 0);
         next.setOnClickListener(v -> {
             if (a.currentPage < pgs.size() - 1) { a.currentPage++; a.compareOriginal = false; showPreview(a); }
@@ -117,7 +129,7 @@ final class Screens {
         LinearLayout bar = new LinearLayout(a);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackgroundColor(0xFF1F1F1F);
+        bar.setBackgroundColor(0xFFF6F6F4);
         bar.setPadding(a.dp(6), a.dp(8), a.dp(6), a.dp(14));
         bar.addView(previewAction(a, MainActivity.ICON_CAMERA, a.t("Retake", "আবার তুলুন"), v -> {
             pgs.get(a.currentPage).delete();
@@ -153,10 +165,10 @@ final class Screens {
         item.setLayoutParams(new LinearLayout.LayoutParams(0,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         ImageView iv = new ImageView(a);
-        iv.setImageBitmap(a.iconBitmap(icon, Color.WHITE, 120));
+        iv.setImageBitmap(a.iconBitmap(icon, MainActivity.INK, 120));
         iv.setLayoutParams(new LinearLayout.LayoutParams(a.dp(28), a.dp(28)));
         item.addView(iv);
-        TextView tv = a.text(label, 13, Color.WHITE, false);
+        TextView tv = a.text(label, 13, MainActivity.INK, false);
         tv.setGravity(Gravity.CENTER);
         tv.setPadding(0, a.dp(4), 0, 0);
         item.addView(tv);
@@ -390,7 +402,7 @@ final class Screens {
 
         LinearLayout root = new LinearLayout(a);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xFF141414);
+        root.setBackgroundColor(Color.WHITE);
         root.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
 
@@ -398,11 +410,11 @@ final class Screens {
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.setPadding(a.dp(10), a.dp(12), a.dp(14), a.dp(8));
-        TextView backBtn = a.text("←", 28, Color.WHITE, false);
+        TextView backBtn = a.text("←", 28, MainActivity.INK, false);
         backBtn.setPadding(a.dp(8), 0, a.dp(12), 0);
         backBtn.setOnClickListener(v -> a.returnFromEditPublic());
         head.addView(backBtn);
-        TextView title = a.text(a.currentDoc.getName(), 18, Color.WHITE, false);
+        TextView title = a.text(a.currentDoc.getName(), 18, MainActivity.INK, false);
         title.setSingleLine(true);
         title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         title.setLayoutParams(new LinearLayout.LayoutParams(0,
@@ -459,7 +471,7 @@ final class Screens {
                 preview.setImageBitmap(filteredPreview(a, page, modes[idx]));
                 for (int j = 0; j < thumbFrames.size(); j++) {
                     thumbFrames.get(j).setBackground(j == idx
-                            ? borderBg(MainActivity.TEAL) : borderBg(0xFF444444));
+                            ? borderBg(MainActivity.TEAL) : borderBg(0xFFDDDDDD));
                     thumbFrames.get(j).setPadding(a.dp(3), a.dp(3), a.dp(3), a.dp(3));
                 }
             });
@@ -477,7 +489,7 @@ final class Screens {
         bottom.setPadding(a.dp(16), a.dp(10), a.dp(16), a.dp(18));
         android.widget.CheckBox allCheck = new android.widget.CheckBox(a);
         allCheck.setText(a.t("Apply to all pages", "সব পৃষ্ঠায় লাগান"));
-        allCheck.setTextColor(Color.WHITE);
+        allCheck.setTextColor(MainActivity.INK);
         allCheck.setTextSize(17);
         allCheck.setChecked(applyAll[0]);
         allCheck.setOnCheckedChangeListener((b, checked) -> applyAll[0] = checked);
@@ -508,7 +520,7 @@ final class Screens {
 
     static GradientDrawable borderBg(int color) {
         GradientDrawable d = new GradientDrawable();
-        d.setColor(0xFF141414);
+        d.setColor(Color.WHITE);
         d.setCornerRadius(12);
         d.setStroke(4, color);
         return d;
@@ -527,4 +539,245 @@ final class Screens {
         if (mode >= 0) ImageOps.applyFilter(tmp, mode);
         return ImageOps.decodeScaled(tmp, 1400);
     }
+
+    static void pdfSettingsDialog(MainActivity a) {
+        SharedPreferences prefs = a.getSharedPreferences("settings", android.content.Context.MODE_PRIVATE);
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(a.dp(20), a.dp(10), a.dp(20), a.dp(10));
+        String[] sizeNames = {"A4", "Letter", "Legal"};
+        String[] qualityNames = {a.t("High", "উচ্চ"), a.t("Medium", "মাঝারি"), a.t("Small file", "ছোট ফাইল")};
+        final int[] sizeSel = {prefs.getInt("pdf_size", 0)};
+        final int[] qualitySel = {prefs.getInt("pdf_quality", 0)};
+        final boolean[] pageNum = {prefs.getBoolean("pdf_pagenum", false)};
+        Button sizeBtn = a.button(a.t("Page size: ", "পৃষ্ঠার মাপ: ") + sizeNames[sizeSel[0]], 0xFFFFFFFF, MainActivity.INK);
+        sizeBtn.setOnClickListener(v -> {
+            sizeSel[0] = (sizeSel[0] + 1) % 3;
+            sizeBtn.setText(a.t("Page size: ", "পৃষ্ঠার মাপ: ") + sizeNames[sizeSel[0]]);
+        });
+        Button qualityBtn = a.button(a.t("Quality: ", "মান: ") + qualityNames[qualitySel[0]], 0xFFFFFFFF, MainActivity.INK);
+        qualityBtn.setOnClickListener(v -> {
+            qualitySel[0] = (qualitySel[0] + 1) % 3;
+            qualityBtn.setText(a.t("Quality: ", "মান: ") + qualityNames[qualitySel[0]]);
+        });
+        Button pageNumBtn = a.button(a.t("Page numbers: ", "পৃষ্ঠা নম্বর: ") + (pageNum[0] ? a.t("On", "চালু") : a.t("Off", "বন্ধ")), 0xFFFFFFFF, MainActivity.INK);
+        pageNumBtn.setOnClickListener(v -> {
+            pageNum[0] = !pageNum[0];
+            pageNumBtn.setText(a.t("Page numbers: ", "পৃষ্ঠা নম্বর: ") + (pageNum[0] ? a.t("On", "চালু") : a.t("Off", "বন্ধ")));
+        });
+        EditText wm = new EditText(a);
+        wm.setHint(a.t("Watermark a.text (optional)", "ওয়াটারমার্ক লেখা (ঐচ্ছিক)"));
+        wm.setText(prefs.getString("pdf_watermark", ""));
+        box.addView(sizeBtn);
+        box.addView(qualityBtn);
+        box.addView(pageNumBtn);
+        box.addView(wm);
+        new AlertDialog.Builder(a).setTitle(a.t("PDF Settings", "PDF সেটিংস")).setView(box)
+                .setPositiveButton(a.t("Save", "রাখুন"), (d, i) -> prefs.edit()
+                        .putInt("pdf_size", sizeSel[0])
+                        .putInt("pdf_quality", qualitySel[0])
+                        .putBoolean("pdf_pagenum", pageNum[0])
+                        .putString("pdf_watermark", wm.getText().toString())
+                        .apply())
+                .setNegativeButton(a.t("Cancel", "বাতিল"), null).show();
+    }
+
+    static void savePdfToDownloads(MainActivity a, File doc) {
+        File pdf = a.buildPdf(doc);
+        if (pdf == null) { a.toast(a.t("Could not create PDF", "PDF তৈরি করা যায়নি")); return; }
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                ContentValues cv = new ContentValues();
+                cv.put(MediaStore.Downloads.DISPLAY_NAME, doc.getName() + ".pdf");
+                cv.put(MediaStore.Downloads.MIME_TYPE, "application/pdf");
+                Uri uri = a.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                try (InputStream in = new FileInputStream(pdf);
+                     OutputStream out = a.getContentResolver().openOutputStream(uri)) {
+                    byte[] buf = new byte[8192]; int n;
+                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                }
+            } else {
+                File dest = new File(Environment.getExternalStoragePublicDirectory(
+                        Environment.DIRECTORY_DOWNLOADS), doc.getName() + ".pdf");
+                try (InputStream in = new FileInputStream(pdf);
+                     OutputStream out = new FileOutputStream(dest)) {
+                    byte[] buf = new byte[8192]; int n;
+                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                }
+            }
+            a.toast(a.t("PDF saved to Downloads", "PDF Downloads-এ রাখা হয়েছে"));
+        } catch (Exception e) {
+            a.toast(a.t("Save failed: ", "রাখা যায়নি: ") + e.getMessage());
+        }
+    }
+
+    static void sharePdf(MainActivity a, File doc) {
+        File pdf = a.buildPdf(doc);
+        if (pdf == null) { a.toast(a.t("Could not create PDF", "PDF তৈরি করা যায়নি")); return; }
+        Intent i = new Intent(Intent.ACTION_SEND);
+        i.setType("application/pdf");
+        i.putExtra(Intent.EXTRA_STREAM, FileProvider.uriFor(pdf));
+        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        a.startActivity(Intent.createChooser(i, a.t("Share PDF", "PDF শেয়ার করুন")));
+    }
+
+    static void shareImages(MainActivity a, File doc) {
+        ArrayList<Uri> uris = new ArrayList<>();
+        for (File f : a.pages(doc)) uris.add(FileProvider.uriFor(f));
+        if (uris.isEmpty()) return;
+        Intent i = new Intent(Intent.ACTION_SEND_MULTIPLE);
+        i.setType("image/jpeg");
+        i.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        a.startActivity(Intent.createChooser(i, a.t("Share images", "ছবি শেয়ার করুন")));
+    }
+
+    // ---------- Signature ----------
+    static void signatureDialog(MainActivity a, File page) {
+        String[] items = {a.t("Draw new signature", "নতুন স্বাক্ষর আঁকুন"),
+                a.t("Stamp saved signature", "রাখা স্বাক্ষর বসান")};
+        new AlertDialog.Builder(a).setTitle(a.t("Signature", "স্বাক্ষর")).setItems(items, (d, i) -> {
+            if (i == 0) drawSignature(a, page);
+            else stampSignature(a, page);
+        }).show();
+    }
+
+    static void drawSignature(MainActivity a, File page) {
+        DrawView draw = new DrawView(a, null);
+        draw.setBackgroundColor(Color.WHITE);
+        draw.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, a.dp(260)));
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.addView(draw);
+        Button clear = a.button(a.t("Clear", "মুছুন"), 0xFFFFFFFF, MainActivity.INK);
+        clear.setOnClickListener(v -> draw.clear());
+        box.addView(clear);
+        new AlertDialog.Builder(a).setTitle(a.t("Draw your signature", "আপনার স্বাক্ষর আঁকুন"))
+                .setView(box)
+                .setPositiveButton(a.t("Save and stamp", "রেখে বসান"), (d, i) -> {
+                    Bitmap sig = draw.renderTransparent();
+                    try (OutputStream out = new FileOutputStream(a.signatureFile())) {
+                        sig.compress(Bitmap.CompressFormat.PNG, 100, out);
+                    } catch (Exception ignored) { }
+                    stampSignature(a, page);
+                })
+                .setNegativeButton(a.t("Cancel", "বাতিল"), null).show();
+    }
+
+    static void stampSignature(MainActivity a, File page) {
+        File sigFile = a.signatureFile();
+        if (!sigFile.exists()) {
+            a.toast(a.t("No saved signature yet", "এখনো কোনো স্বাক্ষর রাখা নেই"));
+            drawSignature(a, page);
+            return;
+        }
+        Bitmap bmp = ImageOps.decodeScaled(page, MainActivity.MAX_IMAGE_DIM);
+        Bitmap sig = BitmapFactory.decodeFile(sigFile.getAbsolutePath());
+        if (bmp == null || sig == null) return;
+        Bitmap out = bmp.copy(Bitmap.Config.ARGB_8888, true);
+        Canvas c = new Canvas(out);
+        int sigW = out.getWidth() * 2 / 5;
+        int sigH = sig.getHeight() * sigW / Math.max(1, sig.getWidth());
+        RectF dest = new RectF(out.getWidth() - sigW - a.dp(30), out.getHeight() - sigH - a.dp(30),
+                out.getWidth() - a.dp(30), out.getHeight() - a.dp(30));
+        c.drawBitmap(sig, null, dest, new Paint(Paint.FILTER_BITMAP_FLAG));
+        ImageOps.saveBitmap(out, page);
+        a.toast(a.t("Signature stamped", "স্বাক্ষর বসানো হয়েছে"));
+        a.showEditor();
+    }
+
+    // ---------- Annotate ----------
+    static void annotatePage(MainActivity a, File page) {
+        Bitmap bmp = ImageOps.decodeScaled(page, MainActivity.MAX_IMAGE_DIM);
+        if (bmp == null) return;
+        a.bottomNav.setVisibility(View.GONE);
+        a.fab.setVisibility(View.GONE);
+        a.selectionBar.setVisibility(View.GONE);
+        a.content.removeAllViews();
+        LinearLayout layout = new LinearLayout(a);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+        DrawView draw = new DrawView(a, bmp);
+        draw.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+        layout.addView(draw);
+        LinearLayout bar = new LinearLayout(a);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER);
+        bar.setPadding(a.dp(8), a.dp(8), a.dp(8), a.dp(16));
+        int[] colors = {0xFFB02028, 0xFF1D4ED8, 0xFF141613, 0xFF0B5D3B};
+        String[] names = {a.t("Red", "লাল"), a.t("Blue", "নীল"), a.t("Black", "কালো"), a.t("Green", "সবুজ")};
+        for (int i = 0; i < colors.length; i++) {
+            Button b = a.toolButton(names[i], colors[i]);
+            final int color = colors[i];
+            b.setOnClickListener(v -> draw.setColor(color));
+            bar.addView(b);
+        }
+        Button undo = a.toolButton(a.t("Undo", "ফেরত"), MainActivity.INK);
+        undo.setOnClickListener(v -> draw.undo());
+        bar.addView(undo);
+        layout.addView(bar);
+        LinearLayout bar2 = new LinearLayout(a);
+        bar2.setOrientation(LinearLayout.HORIZONTAL);
+        bar2.setGravity(Gravity.CENTER);
+        bar2.setPadding(a.dp(8), 0, a.dp(8), a.dp(16));
+        Button cancel = a.button(a.t("Cancel", "বাতিল"), 0xFFFFFFFF, MainActivity.INK);
+        cancel.setOnClickListener(v -> showDoc(a));
+        Button save = a.button(a.t("Save", "রাখুন"), MainActivity.GREEN, Color.WHITE);
+        save.setOnClickListener(v -> {
+            ImageOps.saveBitmap(draw.renderFlattened(), page);
+            a.toast(a.t("Saved", "রাখা হয়েছে"));
+            a.showEditor();
+        });
+        bar2.addView(cancel);
+        bar2.addView(save);
+        layout.addView(bar2);
+        a.content.addView(layout);
+    }
+
+    // ---------- Manual 4-corner crop ----------
+    static void manualCrop(MainActivity a, File page) {
+        Bitmap bmp = ImageOps.decodeScaled(page, MainActivity.MAX_IMAGE_DIM);
+        if (bmp == null) return;
+        a.bottomNav.setVisibility(View.GONE);
+        a.fab.setVisibility(View.GONE);
+        a.selectionBar.setVisibility(View.GONE);
+        a.content.removeAllViews();
+        LinearLayout layout = new LinearLayout(a);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setBackgroundColor(0xFF1A1A1A);
+        layout.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+        TextView hint = a.text(a.t("Drag the corners to the document edges",
+                "কোনাগুলো টেনে ডকুমেন্টের কিনারায় বসান"), 15, Color.WHITE, false);
+        hint.setGravity(Gravity.CENTER);
+        hint.setPadding(a.dp(12), a.dp(14), a.dp(12), a.dp(8));
+        layout.addView(hint);
+        CropView crop = new CropView(a, bmp);
+        crop.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+        layout.addView(crop);
+        LinearLayout bar = new LinearLayout(a);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER);
+        bar.setPadding(a.dp(8), a.dp(10), a.dp(8), a.dp(18));
+        Button cancel = a.button(a.t("Cancel", "বাতিল"), 0xFF333333, Color.WHITE);
+        cancel.setOnClickListener(v -> showDoc(a));
+        Button auto = a.button(a.t("Auto", "অটো"), 0xFF333333, Color.WHITE);
+        auto.setOnClickListener(v -> { ImageOps.autoTrim(a, page); returnFromEdit(a); });
+        Button apply = a.button(a.t("Apply Crop", "ক্রপ করুন"), MainActivity.TEAL, Color.WHITE);
+        apply.setOnClickListener(v -> {
+            Bitmap out = crop.renderCropped();
+            if (out != null) ImageOps.saveBitmap(out, page);
+            returnFromEdit(a);
+        });
+        bar.addView(cancel);
+        bar.addView(auto);
+        bar.addView(apply);
+        layout.addView(bar);
+        a.content.addView(layout);
+    }
+
 }
