@@ -171,6 +171,18 @@ public class MainActivity extends Activity {
         return b;
     }
 
+    Button toolButton(String s, int fg) {
+        Button b = button(s, 0xFFFFFFFF, fg);
+        b.setSingleLine(true);
+        b.setTextSize(14);
+        b.setPadding(dp(4), dp(10), dp(4), dp(10));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1);
+        lp.setMargins(dp(3), dp(4), dp(3), dp(4));
+        b.setLayoutParams(lp);
+        return b;
+    }
+
     GradientDrawable rounded(int color, int radiusDp) {
         GradientDrawable d = new GradientDrawable();
         d.setColor(color);
@@ -337,9 +349,9 @@ public class MainActivity extends Activity {
         divider.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 1));
         // divider is added as first child of a wrapper effect via padding trick:
-        String[] labels = {t("Home", "হোম"), t("Files", "ফাইল"), t("Tools", "টুলস"), t("Me", "আমি")};
-        int[] icons = {ICON_HOME, ICON_FILES, ICON_GRID, ICON_ME};
-        for (int i = 0; i < 4; i++) {
+        String[] labels = {t("Home", "হোম"), t("Files", "ফাইল"), t("Tools", "টুলস")};
+        int[] icons = {ICON_HOME, ICON_FILES, ICON_GRID};
+        for (int i = 0; i < 3; i++) {
             LinearLayout item = new LinearLayout(this);
             item.setOrientation(LinearLayout.VERTICAL);
             item.setGravity(Gravity.CENTER);
@@ -754,8 +766,8 @@ public class MainActivity extends Activity {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(14), dp(16), dp(90));
         page.addView(text("RDB Scanner", 26, INK, true));
-        page.addView(text(t("Version 1.1.1 — free forever, no ads, no watermark.",
-                "ভার্সন 1.1.1 — চিরদিন ফ্রি, বিজ্ঞাপন ছাড়া, ওয়াটারমার্ক ছাড়া।"), 15, MUTED, false));
+        page.addView(text(t("Version 1.2 — free forever, no ads, no watermark.",
+                "ভার্সন 1.2 — চিরদিন ফ্রি, বিজ্ঞাপন ছাড়া, ওয়াটারমার্ক ছাড়া।"), 15, MUTED, false));
         TextView about = text(t("Built by RDB.BD, a non-political, non-profit humanitarian platform in Bangladesh. Everything you scan stays on your phone.",
                 "বাংলাদেশের অরাজনৈতিক, অলাভজনক মানবিক প্ল্যাটফর্ম RDB.BD-এর তৈরি। আপনার স্ক্যান করা সবকিছু আপনার ফোনেই থাকে।"), 15, INK, false);
         about.setPadding(0, dp(16), 0, dp(16));
@@ -898,7 +910,11 @@ public class MainActivity extends Activity {
             for (Uri u : uris) {
                 String mime = getContentResolver().getType(u);
                 if ("application/pdf".equals(mime)) renderPdf(u);
-                else copyImage(u, new File(currentDoc, pageName()));
+                else {
+                    File dest = new File(currentDoc, pageName());
+                    copyImage(u, dest);
+                    if (dest.exists()) { autoTrim(dest); applyFilter(dest, 0); }
+                }
             }
             if (pages(currentDoc).isEmpty()) { currentDoc.delete(); showTab(TAB_HOME); return; }
             currentPage = Math.max(0, pages(currentDoc).size() - 1);
@@ -1427,8 +1443,10 @@ public class MainActivity extends Activity {
     void handleCaptured() {
         if (pendingCapture == null || !pendingCapture.exists()) return;
         normalizeCaptured(pendingCapture);
+        autoTrim(pendingCapture);
         switch (cameraMode) {
             case MODE_BATCH:
+                applyFilter(pendingCapture, 0);
                 updateBatchInfo();
                 break;
             case MODE_ID:
@@ -1462,6 +1480,7 @@ public class MainActivity extends Activity {
                 toast(t("Background cleaned", "পেছনের অংশ পরিষ্কার করা হয়েছে"));
                 break;
             case MODE_WORD:
+                applyFilter(pendingCapture, 0);
                 closeCameraScreen();
                 currentPage = pages(currentDoc).size() - 1;
                 showDoc();
@@ -1469,6 +1488,7 @@ public class MainActivity extends Activity {
                         "লেখা বের করার ফিচার শীঘ্রই আসছে। পৃষ্ঠা স্ক্যান হিসেবে রাখা হয়েছে।"));
                 break;
             default: // MODE_SINGLE
+                applyFilter(pendingCapture, 0);
                 closeCameraScreen();
                 currentPage = pages(currentDoc).size() - 1;
                 showDoc();
@@ -1609,13 +1629,14 @@ public class MainActivity extends Activity {
         LinearLayout tools = new LinearLayout(this);
         tools.setOrientation(LinearLayout.HORIZONTAL);
         tools.setGravity(Gravity.CENTER);
-        Button filter = button(t("Filter", "ফিল্টার"), 0xFFFFFFFF, INK);
+        tools.setPadding(dp(6), 0, dp(6), 0);
+        Button filter = toolButton(t("Filter", "ফিল্টার"), INK);
         filter.setOnClickListener(v -> filterDialog(pgs.get(currentPage), false));
-        Button autoCrop = button(t("Auto crop", "অটো ক্রপ"), 0xFFFFFFFF, INK);
+        Button autoCrop = toolButton(t("Auto crop", "অটো ক্রপ"), INK);
         autoCrop.setOnClickListener(v -> { autoTrim(pgs.get(currentPage)); showDoc(); });
-        Button crop = button(t("Crop", "ক্রপ"), 0xFFFFFFFF, INK);
+        Button crop = toolButton(t("Crop", "ক্রপ"), INK);
         crop.setOnClickListener(v -> cropDialog(pgs.get(currentPage)));
-        Button rotate = button(t("Rotate", "ঘোরান"), 0xFFFFFFFF, INK);
+        Button rotate = toolButton(t("Rotate", "ঘোরান"), INK);
         rotate.setOnClickListener(v -> { rotatePage(pgs.get(currentPage)); showDoc(); });
         tools.addView(filter); tools.addView(autoCrop); tools.addView(crop); tools.addView(rotate);
         page.addView(tools);
@@ -1623,13 +1644,14 @@ public class MainActivity extends Activity {
         LinearLayout tools2 = new LinearLayout(this);
         tools2.setOrientation(LinearLayout.HORIZONTAL);
         tools2.setGravity(Gravity.CENTER);
-        Button moveLeft = button(t("Move left", "বামে সরান"), 0xFFFFFFFF, INK);
+        tools2.setPadding(dp(6), 0, dp(6), 0);
+        Button moveLeft = toolButton(t("Move left", "বামে সরান"), INK);
         moveLeft.setOnClickListener(v -> movePage(-1));
-        Button moveRight = button(t("Move right", "ডানে সরান"), 0xFFFFFFFF, INK);
+        Button moveRight = toolButton(t("Move right", "ডানে সরান"), INK);
         moveRight.setOnClickListener(v -> movePage(1));
-        Button filterAll = button(t("Filter all", "সব পৃষ্ঠায় ফিল্টার"), 0xFFFFFFFF, INK);
+        Button filterAll = toolButton(t("Filter all", "সব ফিল্টার"), INK);
         filterAll.setOnClickListener(v -> filterDialog(pgs.get(currentPage), true));
-        Button del = button(t("Delete page", "পৃষ্ঠা মুছুন"), 0xFFFFFFFF, 0xFFB02028);
+        Button del = toolButton(t("Delete", "মুছুন"), 0xFFB02028);
         del.setOnClickListener(v -> { pgs.get(currentPage).delete(); renumber(); showDoc(); });
         tools2.addView(moveLeft); tools2.addView(moveRight); tools2.addView(filterAll); tools2.addView(del);
         page.addView(tools2);
@@ -1699,8 +1721,105 @@ public class MainActivity extends Activity {
         saveBitmap(out, f);
     }
 
-    // Trim empty white margins around the document automatically.
+    // Auto crop: detect the document edges and straighten it, like a scanner.
+    // Falls back to trimming white margins when no document is found.
     void autoTrim(File f) {
+        if (!autoCropDocument(f)) trimMargins(f);
+    }
+
+    boolean autoCropDocument(File f) {
+        Bitmap small = decodeScaled(f, 600);
+        if (small == null) return false;
+        int w = small.getWidth(), h = small.getHeight();
+        int[] pixels = new int[w * h];
+        small.getPixels(pixels, 0, w, 0, 0, w, h);
+        int[] lum = new int[w * h];
+        int[] hist = new int[256];
+        for (int i = 0; i < pixels.length; i++) {
+            int px = pixels[i];
+            int l = (Color.red(px) * 299 + Color.green(px) * 587 + Color.blue(px) * 114) / 1000;
+            lum[i] = l;
+            hist[l]++;
+        }
+        // Otsu threshold: separates bright paper from darker background.
+        long total = pixels.length;
+        long sum = 0;
+        for (int i = 0; i < 256; i++) sum += (long) i * hist[i];
+        long sumB = 0, wB = 0;
+        double maxVar = -1;
+        int threshold = 140;
+        for (int i = 0; i < 256; i++) {
+            wB += hist[i];
+            if (wB == 0) continue;
+            long wF = total - wB;
+            if (wF == 0) break;
+            sumB += (long) i * hist[i];
+            double mB = (double) sumB / wB;
+            double mF = (double) (sum - sumB) / wF;
+            double var = (double) wB * wF * (mB - mF) * (mB - mF);
+            if (var > maxVar) { maxVar = var; threshold = i; }
+        }
+        threshold = Math.max(100, Math.min(200, threshold));
+        // Row/column density of bright pixels, to ignore glare and noise.
+        int[] rowCount = new int[h];
+        int[] colCount = new int[w];
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+                if (lum[y * w + x] > threshold) { rowCount[y]++; colCount[x]++; }
+        // Document corners: extreme bright points.
+        float[] tl = null, tr = null, br = null, bl = null;
+        double bestTl = 1e18, bestTr = -1e18, bestBr = -1e18, bestBl = 1e18;
+        for (int y = 0; y < h; y++) {
+            if (rowCount[y] < w * 0.04) continue;
+            for (int x = 0; x < w; x++) {
+                if (colCount[x] < h * 0.04) continue;
+                if (lum[y * w + x] <= threshold) continue;
+                double sumXY = x + y, diffXY = x - y;
+                if (sumXY < bestTl) { bestTl = sumXY; tl = new float[]{x, y}; }
+                if (diffXY > bestTr) { bestTr = diffXY; tr = new float[]{x, y}; }
+                if (sumXY > bestBr) { bestBr = sumXY; br = new float[]{x, y}; }
+                if (diffXY < bestBl) { bestBl = diffXY; bl = new float[]{x, y}; }
+            }
+        }
+        if (tl == null || tr == null || br == null || bl == null) return false;
+        double area = Math.abs(
+                tl[0] * tr[1] + tr[0] * br[1] + br[0] * bl[1] + bl[0] * tl[1]
+              - tr[0] * tl[1] - br[0] * tr[1] - bl[0] * br[1] - tl[0] * bl[1]) / 2.0;
+        double ratio = area / (w * h);
+        if (ratio < 0.22 || ratio > 0.985) return false;
+        double topEdge = dist(tl, tr), bottomEdge = dist(bl, br);
+        double leftEdge = dist(tl, bl), rightEdge = dist(tr, br);
+        if (topEdge < w * 0.25 || bottomEdge < w * 0.25
+                || leftEdge < h * 0.25 || rightEdge < h * 0.25) return false;
+        // Warp the detected quadrilateral to a straight rectangle.
+        Bitmap full = decodeScaled(f, MAX_IMAGE_DIM);
+        if (full == null) return false;
+        float sx = (float) full.getWidth() / w, sy = (float) full.getHeight() / h;
+        float[] src = {
+                tl[0] * sx, tl[1] * sy, tr[0] * sx, tr[1] * sy,
+                br[0] * sx, br[1] * sy, bl[0] * sx, bl[1] * sy};
+        int outW = (int) Math.min(MAX_IMAGE_DIM, (topEdge + bottomEdge) / 2 * sx);
+        int outH = (int) Math.min(MAX_IMAGE_DIM, (leftEdge + rightEdge) / 2 * sy);
+        if (outW < 200 || outH < 200) return false;
+        float[] dst = {0, 0, outW, 0, outW, outH, 0, outH};
+        Matrix m = new Matrix();
+        if (!m.setPolyToPoly(src, 0, dst, 0, 4)) return false;
+        Bitmap out = Bitmap.createBitmap(outW, outH, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(out);
+        c.drawColor(Color.WHITE);
+        Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
+        c.drawBitmap(full, m, paint);
+        saveBitmap(out, f);
+        return true;
+    }
+
+    double dist(float[] a, float[] b) {
+        double dx = a[0] - b[0], dy = a[1] - b[1];
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    // Trim empty white margins around the document.
+    void trimMargins(File f) {
         Bitmap small = decodeScaled(f, 800);
         if (small == null) return;
         int w = small.getWidth(), h = small.getHeight();
